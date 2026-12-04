@@ -132,20 +132,6 @@
         <ol class="pasos">${P.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
       </section>
 
-      <section class="wrap sec" id="aicarlo">
-        <div class="sec-head"><p class="label">06</p><h2>¿Dudas?</h2></div>
-        <div class="ai">
-          <div><h3>${T.aiTitulo}</h3><p class="muted" style="margin-top:6px">${T.aiTexto}</p></div>
-          <div class="ai-hilo" id="ai-hilo" role="log" aria-live="polite"></div>
-          <form class="ai-form" id="ai-form" autocomplete="off">
-            <label class="sr-only" for="ai-msg">Tu pregunta para AiCarlo</label>
-            <input id="ai-msg" maxlength="600" placeholder="${T.aiPlaceholder}" enterkeyhint="send">
-            <button class="btn btn-neon" type="submit">Preguntar</button>
-          </form>
-          <p class="label">AICARLO ES UNA IA Y PUEDE EQUIVOCARSE. LO QUE CUENTA ES LO QUE PONE LA PROPUESTA.</p>
-        </div>
-      </section>
-
       <section class="wrap">
         <div class="accion" id="aceptar">
           <div><h2>${T.aceptarTitulo}</h2><p class="muted" style="margin-top:10px">${T.aceptarTexto}</p></div>
@@ -161,6 +147,20 @@
             </div>
           </form>
           <div class="firmada" id="firmada" hidden></div>
+        </div>
+      </section>
+
+      <section class="wrap sec" id="aicarlo">
+        <div class="sec-head"><p class="label">06</p><h2>¿Dudas?</h2></div>
+        <div class="ai">
+          <div><h3>${T.aiTitulo}</h3><p class="muted" style="margin-top:6px">${T.aiTexto}</p></div>
+          <div class="ai-hilo" id="ai-hilo" role="log" aria-live="polite"></div>
+          <form class="ai-form" id="ai-form" autocomplete="off">
+            <label class="sr-only" for="ai-msg">Tu pregunta para AiCarlo</label>
+            <input id="ai-msg" maxlength="600" placeholder="${T.aiPlaceholder}" enterkeyhint="send">
+            <button class="btn btn-neon" type="submit">Preguntar</button>
+          </form>
+          <p class="label">AICARLO ES UNA IA Y PUEDE EQUIVOCARSE. LO QUE CUENTA ES LO QUE PONE LA PROPUESTA.</p>
         </div>
       </section>
 
