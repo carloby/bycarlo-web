@@ -71,9 +71,7 @@ b, strong { font-weight: 500; }
 /* ---------- Secciones con etiqueta lateral ---------- */
 .sec { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
 /* Líneas a sangre: de borde a borde de la pantalla, aunque el contenido vaya centrado */
-.sec::before, .pie::before, .top::after { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid var(--line); }
-.sec::before, .pie::before { top: 0; }
-.top::after { bottom: 0; }
+.sec::before, .pie::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid var(--line); }
 .sec-body p, .cond p, .pasos { max-width: 70ch; }
 .sec-head h2 { font-size: 17px; letter-spacing: -.01em; margin-top: 6px; }
 .sec-body { display: grid; gap: 14px; }
@@ -179,7 +177,7 @@ b, strong { font-weight: 500; }
   .top-actions .btn, .op-foot, .accion form, .accion > div:first-child, .resumen, #cuotas, .dudas, .ai, .no-print { display: none !important; }
   .accion { border: 0; }
   .firmada .btn { display: none !important; }
-  .sec::before, .pie::before, .top::after { width: 100%; left: 0; transform: none; }
+  .sec::before, .pie::before { width: 100%; left: 0; transform: none; }
   .accion { background: none; padding: 0; margin: 0; }
   .op, .sec, .tabla tr { break-inside: avoid; }
   .op, .accion { box-shadow: none; }
