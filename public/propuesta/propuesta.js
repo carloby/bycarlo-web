@@ -215,11 +215,7 @@
       <span style="text-align:right"><strong>${euros(o.precio)}</strong>${cuotas ? `<br><span class="muted">${textoPlan(o, cuotas)}</span>` : ""}${ex.map((x) => `<br><span class="muted">+ ${euros(x.precio)} ${esc(x.periodo || "")}</span>`).join("")}</span>`;
   }
 
-  function textoTotal() {
-    const o = P.opciones.find((x) => x.id === elegida);
-    const ex = (P.opcionales || []).filter((x) => extras.has(x.id));
-    return [`${o.nombre}: ${euros(o.precio)} ${textoPlan(o, cuotas)}`, ...ex.map((x) => `${x.nombre}: ${euros(x.precio)} ${x.periodo || ""}`)].join(" · ");
-  }
+
 
   function enlazar() {
     document.querySelectorAll("[data-elegir]").forEach((b) => b.addEventListener("click", () => {
@@ -246,10 +242,11 @@
       if (!elegida || !cuotas || !nombre || !/^\S+@\S+\.\S+$/.test(email) || !$("#a-acepto").checked) {
         aviso.hidden = false; aviso.className = "aviso full"; aviso.textContent = T.falta; return;
       }
+      const o = P.opciones.find((y) => y.id === elegida);
       const ok = await enviar("propuesta-aceptada", {
-        propuesta: P.slug, cliente: P.cliente, opcion: P.opciones.find((x) => x.id === elegida).nombre,
-        opcionales: [...extras].join(", "), cuotas: String(cuotas), total: textoTotal(), nombre, email,
-        acepto: `Sí · ${new Date().toLocaleString("es-ES")}`,
+        cliente: P.cliente, nombre, email, opcion: `${o.nombre} (${euros(o.precio)})`,
+        pago: textoPlan(o, cuotas).replace(/^en /, ""),
+        aceptada: new Date().toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" }),
       }, e.submitter);
       aviso.hidden = false;
       aviso.className = ok ? "aviso full ok" : "aviso full";
@@ -322,8 +319,8 @@
       e.preventDefault();
       const email = f.querySelector("input").value.trim();
       if (!/^\S+@\S+\.\S+$/.test(email)) { f.querySelector("input").focus(); return; }
-      const conversacion = historial.map((m) => `${m.role === "user" ? "Cliente" : "AiCarlo"}: ${m.content}`).join("\n\n");
-      const ok = await enviar("propuesta-dudas", { propuesta: P.slug, cliente: P.cliente, nombre: "", email, duda: `${duda}\n\n--- Conversación ---\n${conversacion}` }, f.querySelector("button"));
+      const conversacion = historial.map((m) => `${m.role === "user" ? "Ellos" : "AiCarlo"}\n→ ${m.content}`).join("\n\n");
+      const ok = await enviar("propuesta-dudas", { cliente: P.cliente, email, duda: `${duda}\n\n────────\n\nCONVERSACIÓN CON AICARLO\n\n${conversacion}` }, f.querySelector("button"));
       const nota = document.createElement("p");
       nota.className = "ai-burbuja ai-bot";
       nota.textContent = ok ? T.aiEnviado : T.aiError;

@@ -24,11 +24,10 @@
 
   <!-- Formularios ocultos para que Netlify los detecte al desplegar -->
   <form name="propuesta-aceptada" method="POST" data-netlify="true" netlify-honeypot="apodo" hidden>
-    <input name="propuesta"><input name="cliente"><input name="opcion"><input name="opcionales"><input name="cuotas">
-    <input name="total"><input name="nombre"><input name="email"><input name="acepto"><input name="apodo">
+    <input name="cliente"><input name="nombre"><input name="email"><input name="opcion"><input name="pago"><input name="aceptada"><input name="apodo">
   </form>
   <form name="propuesta-dudas" method="POST" data-netlify="true" netlify-honeypot="apodo" hidden>
-    <input name="propuesta"><input name="cliente"><input name="nombre"><input name="email"><textarea name="duda"></textarea><input name="apodo">
+    <input name="cliente"><input name="email"><textarea name="duda"></textarea><input name="apodo">
   </form>
 
   <script src="/propuesta/propuesta.js" defer></script>

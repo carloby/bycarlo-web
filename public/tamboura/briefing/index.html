@@ -59,9 +59,11 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 <main>
-<form id="f" name="cuestionario-tamboura" method="POST" data-netlify="true" netlify-honeypot="web" novalidate>
-  <input type="hidden" name="form-name" value="cuestionario-tamboura">
-  <p hidden><label>No rellenar: <input name="web"></label></p>
+<!-- Lo que recibe Netlify: quién contesta y todas las respuestas ya ordenadas en un solo texto -->
+<form name="cuestionario-tamboura" method="POST" data-netlify="true" netlify-honeypot="web" hidden>
+  <input name="quien"><textarea name="respuestas"></textarea><input name="web">
+</form>
+<form id="f" novalidate>
   <section class="step welcome" data-intro>
     <p class="count">Toma 0</p>
     <h1>¿Cómo trabajáis hoy?</h1>
@@ -130,21 +132,25 @@ function show(i){
   const first=steps[cur].querySelector('input[type=text],textarea');
   if(first&&cur>0)setTimeout(()=>first.focus({preventScroll:true}),350);
 }
-function answers(){
-  const fd=new FormData(f),out=new URLSearchParams();
-  for(const k of new Set(fd.keys()))out.append(k,fd.getAll(k).join(', '));
-  return out;
-}
+// Respuestas ordenadas por paso: título del paso, cada pregunta y su respuesta debajo. Lo que no contestan no aparece.
 function dumpText(){
-  const lines=[];
-  f.querySelectorAll('.q').forEach(q=>{
-    const label=(q.querySelector('label[for],legend')||{}).textContent;
-    const vals=[...q.querySelectorAll('input:checked')].map(i=>i.value);
-    const t=q.querySelector('input[type=text],textarea');
-    const v=t?t.value.trim():vals.join(', ');
-    if(v)lines.push(label+'\n'+v+'\n');
+  const bloques=[];
+  f.querySelectorAll('.step:not(.welcome):not(.done)').forEach(st=>{
+    const lineas=[];
+    st.querySelectorAll('.q').forEach(q=>{
+      const label=(q.querySelector('label[for],legend')||{}).textContent.trim();
+      const vals=[...q.querySelectorAll('input:checked')].map(i=>i.value);
+      const t=q.querySelector('input[type=text],textarea');
+      const v=t?t.value.trim():vals.join(' · ');
+      if(v)lineas.push(label+'\n→ '+v);
+    });
+    if(lineas.length)bloques.push(st.querySelector('h2').textContent.toUpperCase()+'\n\n'+lineas.join('\n\n'));
   });
-  return lines.join('\n')||'(sin respuestas)';
+  return bloques.join('\n\n────────\n\n')||'(sin respuestas)';
+}
+function answers(){
+  const quien=[...f.querySelectorAll('input[name=nombre]:checked')].map(i=>i.value).join(', ')||'Sin indicar';
+  return new URLSearchParams({'form-name':'cuestionario-tamboura',quien,respuestas:dumpText(),web:''});
 }
 async function send(){
   next.disabled=true;next.textContent='Enviando…';
