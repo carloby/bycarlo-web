@@ -45,7 +45,7 @@ b, strong { font-weight: 500; }
 .btn-neon { background: linear-gradient(180deg, #F4FFD2 0%, #DDFF7A 38%, #C8FF2E 62%, #A8E80F 100%); color: var(--ink); border-color: #7FB000; box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25); }
 .btn-neon::before { content: ""; position: absolute; left: 7%; right: 7%; top: 1px; height: 50%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.08)); z-index: -1; pointer-events: none; }
 .btn-neon:hover { box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25), 0 0 0 4px rgba(200,255,46,.25); }
-.btn-neon.is-on { box-shadow: inset 0 2px 5px rgba(60,90,0,.35), 0 0 0 4px rgba(200,255,46,.45); }
+.btn-neon.is-on { box-shadow: inset 0 2px 5px rgba(60,90,0,.35), 0 0 14px rgba(200,255,46,.7); }
 .btn-neon.is-on::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); order: -1; }
 .btn-ghost { background: none; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { background: var(--surface); }
@@ -82,7 +82,7 @@ b, strong { font-weight: 500; }
 .ops { display: grid; gap: 12px; }
 .op { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); transition: border-color .2s, box-shadow .2s; }
 .op { box-shadow: 0 1px 2px rgba(14,14,16,.04), 0 18px 40px -28px rgba(14,14,16,.25); }
-.op.is-elegida { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.op.is-elegida { border-color: #9BCB1A; }
 .op-head { display: flex; align-items: center; gap: 8px; }
 .op-head .dot { width: 8px; height: 8px; }
 .op h3 { font-size: 22px; letter-spacing: -.03em; margin-top: 6px; }
