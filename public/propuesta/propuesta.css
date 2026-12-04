@@ -173,16 +173,24 @@ b, strong { font-weight: 500; }
 .pie { position: relative; padding-top: 32px; padding-bottom: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .pie strong { font-size: 18px; letter-spacing: -.02em; }
 
-/* ---------- PDF (imprimir) ---------- */
+/* ---------- PDF ----------
+   "Descargar PDF" genera el archivo en el navegador (html2pdf) con la página en modo-pdf.
+   Imprimir la página da el mismo resultado. */
+.modo-pdf body, body.modo-pdf { background: #FFFFFF; }
+.modo-pdf .top-actions .btn, .modo-pdf .op-foot, .modo-pdf .accion form, .modo-pdf .accion > div:first-child, .modo-pdf .resumen, .modo-pdf #cuotas, .modo-pdf #aicarlo, .modo-pdf .firmada .btn, .modo-pdf .no-print { display: none !important; }
+.modo-pdf .accion { border: 0; background: none; padding: 0; margin: 0; box-shadow: none; }
+.modo-pdf .op { box-shadow: none; }
+.modo-pdf .sec::before, .modo-pdf .pie::before { width: 100%; left: 0; transform: none; }
+.modo-pdf .hero { padding-top: 24px; }
+.modo-pdf .wrap { max-width: 900px; }
+
 @media print {
   @page { size: A4; margin: 16mm 14mm; }
-  body { font-size: 11pt; }
-  .top-actions .btn, .op-foot, .accion form, .accion > div:first-child, .resumen, #cuotas, .dudas, .ai, .no-print { display: none !important; }
-  .accion { border: 0; }
-  .firmada .btn { display: none !important; }
+  body { font-size: 11pt; background: #FFFFFF; }
+  .top-actions .btn, .op-foot, .accion form, .accion > div:first-child, .resumen, #cuotas, #aicarlo, .firmada .btn, .no-print { display: none !important; }
+  .accion { border: 0; background: none; padding: 0; margin: 0; box-shadow: none; }
   .sec::before, .pie::before { width: 100%; left: 0; transform: none; }
-  .accion { background: none; padding: 0; margin: 0; }
   .op, .sec, .tabla tr { break-inside: avoid; }
-  .op, .accion { box-shadow: none; }
+  .op { box-shadow: none; }
   .hero { padding-top: 24px; }
 }

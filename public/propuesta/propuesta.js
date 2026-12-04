@@ -343,7 +343,7 @@
     $("#f-aceptar").hidden = true;
     $("#cuotas").hidden = true;
     document.querySelectorAll("[data-elegir]").forEach((b) => { b.disabled = true; });
-    $("#pdf-firmada").addEventListener("click", () => window.print());
+    $("#pdf-firmada").addEventListener("click", (e) => descargarPDF(e.currentTarget));
   }
 
   async function enviar(form, datos, btn) {
@@ -359,8 +359,46 @@
     finally { if (btn) btn.disabled = false; }
   }
 
+  /* ---------- PDF ---------- */
+  // Se descarga el archivo directamente (html2pdf, que se carga solo al pulsar). Si no carga, se abre la impresión.
+  const HTML2PDF = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+  function cargarScript(src) {
+    return new Promise((ok, ko) => {
+      if (window.html2pdf) return ok();
+      const sc = document.createElement("script");
+      sc.src = src; sc.onload = ok; sc.onerror = ko;
+      document.head.append(sc);
+    });
+  }
+  async function descargarPDF(btn) {
+    if (!P) return;
+    const texto = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Preparando PDF…";
+    try {
+      await cargarScript(HTML2PDF);
+      document.documentElement.classList.add("modo-pdf");
+      const nombre = `Propuesta ${P.cliente} · bycarlo.pdf`.replace(/[\\/:*?"<>|]/g, "");
+      await window.html2pdf().set({
+        margin: [12, 10, 12, 10],
+        filename: nombre,
+        image: { type: "jpeg", quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#FFFFFF" },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"], avoid: [".op", ".sec-head", "tr", ".firmada", ".pie", ".cond p"] },
+      }).from(document.body).save();
+    } catch (err) {
+      console.error("PDF:", err);
+      window.print();
+    } finally {
+      document.documentElement.classList.remove("modo-pdf");
+      btn.disabled = false;
+      btn.textContent = texto;
+    }
+  }
+
   /* ---------- Arranque ---------- */
-  $("#pdf").addEventListener("click", () => window.print());
+  $("#pdf").addEventListener("click", (e) => descargarPDF(e.currentTarget));
   cargar()
     .then((data) => { P = data; pintar(); })
     .catch(() => { $("#estado").textContent = "No encuentro esta propuesta. Revisa el enlace o escríbeme a carloby@gmail.com."; });
