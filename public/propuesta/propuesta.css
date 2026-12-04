@@ -147,7 +147,10 @@ b, strong { font-weight: 500; }
 .firmada .btn { justify-self: start; }
 /* AiCarlo dentro de la propuesta */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ai { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 14px; }
+.ai { display: grid; gap: 14px; }
+#cuotas:empty { display: none; }
+.ai-email { display: grid; gap: 8px; max-width: 520px; }
+.ai-email label { font-size: 14px; font-weight: 500; }
 .ai h3 { font-size: 20px; letter-spacing: -.02em; }
 .ai-hilo { display: flex; flex-direction: column; gap: 10px; }
 .ai-hilo:empty { display: none; }

@@ -26,6 +26,7 @@ const MAX_USER_TURNS = 12; // mensajes del visitante por conversación
 const MAX_OUTPUT_TOKENS = 8192;
 const CARD_KEYS = ["web", "tienda", "mensual", "auto", "auditoria"];
 const CARD_TAG = /\[\[\s*paquete\s*:\s*([a-z]+)\s*\]\]/gi;
+const CARLO_TAG = /\[\[\s*a-carlo\s*\]\]/gi; // en una propuesta: la duda se le pasa a Carlo
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Attempt = { modelo: string; estado: number; detalle: string; texto: string };
@@ -77,7 +78,7 @@ Ahora no estás en la home: estás dentro de la propuesta que Carlo ha preparado
 - Contesta solo dudas sobre esta propuesta, con tu tono de siempre, corto y al grano. Trátalos de "${datos.trato === "tu" ? "tú" : "vosotros"}".
 - Usa solo los datos de abajo. No inventes precios, plazos, condiciones ni trabajos que no estén ahí.
 - Las cuotas se redondean al euro hacia abajo y la última cuota ajusta el total.
-- Si preguntan algo que los datos no responden, o quieren cambiar algo de la propuesta, di que eso lo decide Carlo y que se lo pregunten con la caja "Pregúntaselo a Carlo" que tienen debajo.
+- Si preguntan algo que los datos no responden, o quieren cambiar algo de la propuesta, no lo inventes: di que se lo pasas a Carlo para que les conteste ella, y termina la respuesta con la etiqueta [[a-carlo]] (sin nada después).
 - No recomiendes paquetes de la web ni uses etiquetas [[paquete:...]].
 - Para aceptar, se elige opción y cuotas en el bloque "¿Os encaja?" de la misma página.
 
@@ -238,10 +239,11 @@ export default async (req: Request, _context: Context) => {
     const key = match[1].toLowerCase();
     if (CARD_KEYS.includes(key) && !cards.includes(key)) cards.push(key);
   }
-  const reply = texto.replace(CARD_TAG, "").replace(/\n{3,}/g, "\n\n").trim();
+  const escalar = Boolean(contexto) && /\[\[\s*a-carlo\s*\]\]/i.test(texto);
+  const reply = texto.replace(CARD_TAG, "").replace(CARLO_TAG, "").replace(/\n{3,}/g, "\n\n").trim();
 
   if (!reply) return Response.json({ error: "empty" }, { status: 502 });
-  return Response.json({ reply, cards: cards.slice(0, 1) });
+  return Response.json({ reply, cards: cards.slice(0, 1), ...(escalar ? { aCarlo: true } : {}) });
 };
 
 export const config: Config = {

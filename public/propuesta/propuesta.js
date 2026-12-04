@@ -26,11 +26,10 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado vuestra aceptación. Os escribo en breve para empezar.",
-      dudasTitulo: "¿Preferís que os conteste Carlo?", dudasTexto: "Dejadme la duda y os contesto por email.",
-      aiTitulo: "¿Dudas? Preguntadle a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y os contesta al momento. Lo que no sepa, lo decide Carlo.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Dejadle la duda a Carlo aquí abajo y os responde por email.",
-      dudasOk: "Recibido. Os contesto por email en cuanto pueda.",
+      aiTitulo: "Preguntadle a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y os contesta al momento. Lo que no sepa, me lo manda a mí y os contesto yo por email.", aiEmail: "¿A qué email os contesto?", aiEnviado: "Hecho. Os contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Escribidme a carloby@gmail.com y os respondo yo.",
+      
       falta: "Elegid opción y cuotas, poned nombre y email y marcad la casilla.",
-      sinElegir: "Todavía no habéis elegido opción.", dudaLabel: "Vuestra duda",
+      sinElegir: "Todavía no habéis elegido opción.",
     },
     tu: {
       intro: "Elige hasta dónde llegar. La opción 2 lleva todo lo de la 1, así que puedes empezar por una y ampliar cuando quieras.",
@@ -39,11 +38,10 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado tu aceptación. Te escribo en breve para empezar.",
-      dudasTitulo: "¿Prefieres que te conteste Carlo?", dudasTexto: "Déjame la duda y te contesto por email.",
-      aiTitulo: "¿Dudas? Pregúntale a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y te contesta al momento. Lo que no sepa, lo decide Carlo.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Déjale la duda a Carlo aquí abajo y te responde por email.",
-      dudasOk: "Recibido. Te contesto por email en cuanto pueda.",
+      aiTitulo: "Pregúntale a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y te contesta al momento. Lo que no sepa, me lo manda a mí y te contesto yo por email.", aiEmail: "¿A qué email te contesto?", aiEnviado: "Hecho. Te contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Escríbeme a carloby@gmail.com y te respondo yo.",
+      
       falta: "Elige opción y cuotas, pon nombre y email y marca la casilla.",
-      sinElegir: "Todavía no has elegido opción.", dudaLabel: "Tu duda",
+      sinElegir: "Todavía no has elegido opción.",
     },
   };
 
@@ -134,6 +132,20 @@
         <ol class="pasos">${P.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
       </section>
 
+      <section class="wrap sec" id="aicarlo">
+        <div class="sec-head"><p class="label">06</p><h2>¿Dudas?</h2></div>
+        <div class="ai">
+          <div><h3>${T.aiTitulo}</h3><p class="muted" style="margin-top:6px">${T.aiTexto}</p></div>
+          <div class="ai-hilo" id="ai-hilo" role="log" aria-live="polite"></div>
+          <form class="ai-form" id="ai-form" autocomplete="off">
+            <label class="sr-only" for="ai-msg">Tu pregunta para AiCarlo</label>
+            <input id="ai-msg" maxlength="600" placeholder="${T.aiPlaceholder}" enterkeyhint="send">
+            <button class="btn btn-neon" type="submit">Preguntar</button>
+          </form>
+          <p class="label">AICARLO ES UNA IA Y PUEDE EQUIVOCARSE. LO QUE CUENTA ES LO QUE PONE LA PROPUESTA.</p>
+        </div>
+      </section>
+
       <section class="wrap">
         <div class="accion" id="aceptar">
           <div><h2>${T.aceptarTitulo}</h2><p class="muted" style="margin-top:10px">${T.aceptarTexto}</p></div>
@@ -149,28 +161,6 @@
             </div>
           </form>
           <div class="firmada" id="firmada" hidden></div>
-          <div class="ai">
-            <div><h3>${T.aiTitulo}</h3><p class="muted" style="margin-top:6px">${T.aiTexto}</p></div>
-            <div class="ai-hilo" id="ai-hilo" role="log" aria-live="polite"></div>
-            <form class="ai-form" id="ai-form" autocomplete="off">
-              <label class="sr-only" for="ai-msg">Tu pregunta para AiCarlo</label>
-              <input id="ai-msg" maxlength="600" placeholder="${T.aiPlaceholder}" enterkeyhint="send">
-              <button class="btn btn-neon" type="submit">Preguntar</button>
-            </form>
-            <p class="label">AICARLO ES UNA IA Y PUEDE EQUIVOCARSE. LO QUE CUENTA ES LO QUE PONE LA PROPUESTA.</p>
-          </div>
-          <div class="dudas">
-            <div><h3>${T.dudasTitulo}</h3><p class="muted" style="margin-top:6px">${T.dudasTexto}</p></div>
-            <form id="f-dudas" novalidate>
-              <div class="campos">
-                <div class="campo"><label for="d-nombre">Nombre</label><input id="d-nombre" autocomplete="name"></div>
-                <div class="campo"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email"></div>
-                <div class="campo full"><label for="d-duda">${T.dudaLabel}</label><textarea id="d-duda"></textarea></div>
-                <div class="full"><button class="btn btn-neon" type="submit">Enviar duda</button></div>
-                <p class="aviso full" id="d-aviso" hidden></p>
-              </div>
-            </form>
-          </div>
         </div>
       </section>
 
@@ -276,17 +266,6 @@
       preguntar(texto);
     });
 
-    $("#f-dudas").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const aviso = $("#d-aviso");
-      const duda = $("#d-duda").value.trim(), email = $("#d-email").value.trim();
-      if (!duda || !/^\S+@\S+\.\S+$/.test(email)) { aviso.hidden = false; aviso.className = "aviso full"; aviso.textContent = "Pon tu email y la duda."; return; }
-      const ok = await enviar("propuesta-dudas", { propuesta: P.slug, cliente: P.cliente, nombre: $("#d-nombre").value.trim(), email, duda }, e.submitter);
-      aviso.hidden = false;
-      aviso.className = ok ? "aviso full ok" : "aviso full";
-      aviso.textContent = ok ? T.dudasOk : "No se ha podido enviar. Escríbeme a carloby@gmail.com.";
-      if (ok) $("#d-duda").value = "";
-    });
   }
 
   /* ---------- AiCarlo ---------- */
@@ -307,6 +286,7 @@
     const btn = $("#ai-form button");
     btn.disabled = true;
     let respuesta = "";
+    let aCarlo = false;
     for (const rapido of [false, true]) {
       try {
         const r = await fetch("/api/chat", {
@@ -315,7 +295,7 @@
           body: JSON.stringify({ messages: historial.slice(-12), propuesta: P.slug, rapido }),
         });
         const data = await r.json().catch(() => ({}));
-        if (r.ok && data.reply) { respuesta = data.reply; break; }
+        if (r.ok && data.reply) { respuesta = data.reply; aCarlo = data.aCarlo === true; break; }
       } catch { /* se reintenta con el modelo rápido */ }
     }
     btn.disabled = false;
@@ -323,10 +303,32 @@
     if (respuesta) {
       pensando.textContent = respuesta;
       historial.push({ role: "assistant", content: respuesta });
+      if (aCarlo) pedirEmail(texto);
     } else {
       historial.pop();
       pensando.textContent = T.aiError;
     }
+  }
+
+  // Cuando AiCarlo no sabe algo: se pide el email y la duda le llega a Carlo (formulario "propuesta-dudas")
+  function pedirEmail(duda) {
+    const f = document.createElement("form");
+    f.className = "ai-email";
+    f.noValidate = true;
+    f.innerHTML = `<label for="ai-email-${historial.length}">${T.aiEmail}</label>
+      <div class="ai-form"><input type="email" id="ai-email-${historial.length}" autocomplete="email" placeholder="tu@email.com"><button class="btn btn-neon" type="submit">Enviar a Carlo</button></div>`;
+    $("#ai-hilo").append(f);
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = f.querySelector("input").value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { f.querySelector("input").focus(); return; }
+      const conversacion = historial.map((m) => `${m.role === "user" ? "Cliente" : "AiCarlo"}: ${m.content}`).join("\n\n");
+      const ok = await enviar("propuesta-dudas", { propuesta: P.slug, cliente: P.cliente, nombre: "", email, duda: `${duda}\n\n--- Conversación ---\n${conversacion}` }, f.querySelector("button"));
+      const nota = document.createElement("p");
+      nota.className = "ai-burbuja ai-bot";
+      nota.textContent = ok ? T.aiEnviado : T.aiError;
+      f.replaceWith(nota);
+    });
   }
 
   // Tras aceptar: se oculta el formulario y queda la propuesta firmada, con su PDF
