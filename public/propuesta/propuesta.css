@@ -147,6 +147,24 @@ b, strong { font-weight: 500; }
 .firmada { display: grid; gap: 14px; padding: 20px; border: 1px solid #7FB000; border-radius: 14px; background: var(--bg); }
 .firmada p { font-size: 15px; }
 .firmada .btn { justify-self: start; }
+/* AiCarlo dentro de la propuesta */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ai { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 14px; }
+.ai h3 { font-size: 20px; letter-spacing: -.02em; }
+.ai-hilo { display: flex; flex-direction: column; gap: 10px; }
+.ai-hilo:empty { display: none; }
+.ai-burbuja { max-width: 80%; padding: 11px 16px; border-radius: 16px; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; }
+.ai-bot { align-self: flex-start; background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.ai-yo { align-self: flex-end; background: #F8FFE6; border: 1px solid #9BCB1A; border-bottom-right-radius: 6px; }
+.ai-burbuja.is-pensando { color: var(--muted); animation: parpadeo 1.2s infinite ease-in-out; }
+@keyframes parpadeo { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+.ai-form { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.ai-form:focus-within { border-color: #9BCB1A; }
+.ai-form input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font: 400 16px/1 var(--f); color: var(--ink); outline: none; }
+.ai-form input::placeholder { color: var(--muted); }
+.ai-form .btn { flex: none; }
+.ai .label { font-size: 11px; }
+@media (max-width: 560px) { .ai-burbuja { max-width: 92%; } }
 .dudas { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 14px; }
 .dudas h3 { font-size: 20px; letter-spacing: -.02em; }
 
@@ -158,7 +176,7 @@ b, strong { font-weight: 500; }
 @media print {
   @page { size: A4; margin: 16mm 14mm; }
   body { font-size: 11pt; }
-  .top-actions .btn, .op-foot, .accion form, .accion > div:first-child, .resumen, #cuotas, .dudas, .no-print { display: none !important; }
+  .top-actions .btn, .op-foot, .accion form, .accion > div:first-child, .resumen, #cuotas, .dudas, .ai, .no-print { display: none !important; }
   .accion { border: 0; }
   .firmada .btn { display: none !important; }
   .sec::before, .pie::before, .top::after { width: 100%; left: 0; transform: none; }

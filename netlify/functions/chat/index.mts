@@ -65,6 +65,31 @@ function systemText(): string {
   return `${SYSTEM_PROMPT}\n\n# Hoy\nHoy es ${hoy}.${cielo}`;
 }
 
+/** Contexto de una propuesta de cliente (/<cliente>/propuesta): AiCarlo contesta dudas solo sobre ella. */
+async function propuestaContexto(slug: unknown, reqUrl: string): Promise<string> {
+  if (typeof slug !== "string" || !/^[a-z0-9-]{1,60}$/.test(slug)) return "";
+  try {
+    const res = await fetch(new URL(`/propuestas/${slug}.json`, reqUrl), { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) return "";
+    const datos = await res.json();
+    return `\n\n# Modo propuesta
+Ahora no estás en la home: estás dentro de la propuesta que Carlo ha preparado para ${datos.cliente}. Quien te escribe es el cliente.
+- Contesta solo dudas sobre esta propuesta, con tu tono de siempre, corto y al grano. Trátalos de "${datos.trato === "tu" ? "tú" : "vosotros"}".
+- Usa solo los datos de abajo. No inventes precios, plazos, condiciones ni trabajos que no estén ahí.
+- Las cuotas se redondean al euro hacia abajo y la última cuota ajusta el total.
+- Si preguntan algo que los datos no responden, o quieren cambiar algo de la propuesta, di que eso lo decide Carlo y que se lo pregunten con la caja "Pregúntaselo a Carlo" que tienen debajo.
+- No recomiendes paquetes de la web ni uses etiquetas [[paquete:...]].
+- Para aceptar, se elige opción y cuotas en el bloque "¿Os encaja?" de la misma página.
+
+[DATOS DE LA PROPUESTA]
+${JSON.stringify(datos)}
+[FIN DE LOS DATOS]`;
+  } catch (err) {
+    console.error("AiCarlo: no se pudo leer la propuesta", String(err));
+    return "";
+  }
+}
+
 /** Una llamada a un modelo concreto. No lanza errores: devuelve qué pasó. */
 async function callModel(apiKey: string, model: string, payload: unknown, timeoutMs = TRY_TIMEOUT_MS): Promise<Attempt> {
   try {
@@ -160,7 +185,7 @@ export default async (req: Request, _context: Context) => {
     return Response.json({ ok: true, configurado: Boolean(apiKey), proveedor: "gemini", modelos: modelList() }, { headers });
   }
 
-  let body: { messages?: unknown; rapido?: unknown };
+  let body: { messages?: unknown; rapido?: unknown; propuesta?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -192,8 +217,10 @@ export default async (req: Request, _context: Context) => {
     last.content += `\n\n[DATOS DE LA WEB DEL VISITANTE]\n${ficha}\n[FIN DE LOS DATOS]`;
   }
 
+  const contexto = await propuestaContexto(body?.propuesta, req.url);
+
   const { texto, intentos } = await ask(apiKey, {
-    systemInstruction: { parts: [{ text: systemText() }] },
+    systemInstruction: { parts: [{ text: systemText() + contexto }] },
     contents: messages.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.content }],
@@ -207,7 +234,7 @@ export default async (req: Request, _context: Context) => {
   }
 
   const cards: string[] = [];
-  for (const match of texto.matchAll(CARD_TAG)) {
+  for (const match of contexto ? [] : texto.matchAll(CARD_TAG)) {
     const key = match[1].toLowerCase();
     if (CARD_KEYS.includes(key) && !cards.includes(key)) cards.push(key);
   }

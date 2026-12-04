@@ -26,7 +26,8 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado vuestra aceptación. Os escribo en breve para empezar.",
-      dudasTitulo: "¿Tenéis dudas antes de decidir?", dudasTexto: "Escribidme aquí lo que sea y os contesto por email.",
+      dudasTitulo: "¿Preferís que os conteste Carlo?", dudasTexto: "Dejadme la duda y os contesto por email.",
+      aiTitulo: "¿Dudas? Preguntadle a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y os contesta al momento. Lo que no sepa, lo decide Carlo.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Dejadle la duda a Carlo aquí abajo y os responde por email.",
       dudasOk: "Recibido. Os contesto por email en cuanto pueda.",
       falta: "Elegid opción y cuotas, poned nombre y email y marcad la casilla.",
       sinElegir: "Todavía no habéis elegido opción.", dudaLabel: "Vuestra duda",
@@ -38,7 +39,8 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado tu aceptación. Te escribo en breve para empezar.",
-      dudasTitulo: "¿Tienes dudas antes de decidir?", dudasTexto: "Escríbeme aquí lo que sea y te contesto por email.",
+      dudasTitulo: "¿Prefieres que te conteste Carlo?", dudasTexto: "Déjame la duda y te contesto por email.",
+      aiTitulo: "¿Dudas? Pregúntale a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y te contesta al momento. Lo que no sepa, lo decide Carlo.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Déjale la duda a Carlo aquí abajo y te responde por email.",
       dudasOk: "Recibido. Te contesto por email en cuanto pueda.",
       falta: "Elige opción y cuotas, pon nombre y email y marca la casilla.",
       sinElegir: "Todavía no has elegido opción.", dudaLabel: "Tu duda",
@@ -147,6 +149,16 @@
             </div>
           </form>
           <div class="firmada" id="firmada" hidden></div>
+          <div class="ai">
+            <div><h3>${T.aiTitulo}</h3><p class="muted" style="margin-top:6px">${T.aiTexto}</p></div>
+            <div class="ai-hilo" id="ai-hilo" role="log" aria-live="polite"></div>
+            <form class="ai-form" id="ai-form" autocomplete="off">
+              <label class="sr-only" for="ai-msg">Tu pregunta para AiCarlo</label>
+              <input id="ai-msg" maxlength="600" placeholder="${T.aiPlaceholder}" enterkeyhint="send">
+              <button class="btn btn-neon" type="submit">Preguntar</button>
+            </form>
+            <p class="label">AICARLO ES UNA IA Y PUEDE EQUIVOCARSE. LO QUE CUENTA ES LO QUE PONE LA PROPUESTA.</p>
+          </div>
           <div class="dudas">
             <div><h3>${T.dudasTitulo}</h3><p class="muted" style="margin-top:6px">${T.dudasTexto}</p></div>
             <form id="f-dudas" novalidate>
@@ -255,6 +267,15 @@
       if (ok) firmada(nombre);
     });
 
+    $("#ai-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = $("#ai-msg");
+      const texto = input.value.trim();
+      if (!texto || $("#ai-form button").disabled) return;
+      input.value = "";
+      preguntar(texto);
+    });
+
     $("#f-dudas").addEventListener("submit", async (e) => {
       e.preventDefault();
       const aviso = $("#d-aviso");
@@ -266,6 +287,46 @@
       aviso.textContent = ok ? T.dudasOk : "No se ha podido enviar. Escríbeme a carloby@gmail.com.";
       if (ok) $("#d-duda").value = "";
     });
+  }
+
+  /* ---------- AiCarlo ---------- */
+  const historial = [];
+  function burbuja(texto, quien) {
+    const b = document.createElement("p");
+    b.className = `ai-burbuja ai-${quien}`;
+    b.textContent = texto;
+    $("#ai-hilo").append(b);
+    b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return b;
+  }
+  async function preguntar(texto) {
+    historial.push({ role: "user", content: texto });
+    burbuja(texto, "yo");
+    const pensando = burbuja("…", "bot");
+    pensando.classList.add("is-pensando");
+    const btn = $("#ai-form button");
+    btn.disabled = true;
+    let respuesta = "";
+    for (const rapido of [false, true]) {
+      try {
+        const r = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: historial.slice(-12), propuesta: P.slug, rapido }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && data.reply) { respuesta = data.reply; break; }
+      } catch { /* se reintenta con el modelo rápido */ }
+    }
+    btn.disabled = false;
+    pensando.classList.remove("is-pensando");
+    if (respuesta) {
+      pensando.textContent = respuesta;
+      historial.push({ role: "assistant", content: respuesta });
+    } else {
+      historial.pop();
+      pensando.textContent = T.aiError;
+    }
   }
 
   // Tras aceptar: se oculta el formulario y queda la propuesta firmada, con su PDF
