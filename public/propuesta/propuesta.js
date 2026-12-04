@@ -26,7 +26,7 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado vuestra aceptación. Os escribo en breve para empezar.",
-      aiTitulo: "Preguntadle a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y os contesta al momento. Lo que no sepa, me lo manda a mí y os contesto yo por email.", aiEmail: "¿A qué email os contesto?", aiEnviado: "Hecho. Os contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Escribidme a carloby@gmail.com y os respondo yo.",
+      aiTitulo: "Preguntadle a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y os contesta al momento. Lo que no sepa, me lo manda a mí y os contesto yo por email.", aiEmail: "¿A qué email os contesto?", aiEnviado: "Hecho. Os contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo me he quedado en blanco. Se lo paso a Carlo y os contesta ella.", aiEnvioFallo: "No se ha podido enviar. Escribidme a carloby@gmail.com y os respondo yo.",
       
       falta: "Elegid opción y cuotas, poned nombre y email y marcad la casilla.",
       sinElegir: "Todavía no habéis elegido opción.",
@@ -38,7 +38,7 @@
       acepto: "Acepto la propuesta con la opción elegida y sus condiciones.",
       aceptar: "Aceptar la propuesta",
       ok: "¡Hecho! Me ha llegado tu aceptación. Te escribo en breve para empezar.",
-      aiTitulo: "Pregúntale a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y te contesta al momento. Lo que no sepa, me lo manda a mí y te contesto yo por email.", aiEmail: "¿A qué email te contesto?", aiEnviado: "Hecho. Te contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo no puedo contestar. Escríbeme a carloby@gmail.com y te respondo yo.",
+      aiTitulo: "Pregúntale a AiCarlo", aiTexto: "Mi versión IA se sabe esta propuesta de memoria y te contesta al momento. Lo que no sepa, me lo manda a mí y te contesto yo por email.", aiEmail: "¿A qué email te contesto?", aiEnviado: "Hecho. Te contesto por email en cuanto pueda.", aiPlaceholder: "¿Qué incluye el formulario por pasos?", aiError: "Ahora mismo me he quedado en blanco. Se lo paso a Carlo y te contesta ella.", aiEnvioFallo: "No se ha podido enviar. Escríbeme a carloby@gmail.com y te respondo yo.",
       
       falta: "Elige opción y cuotas, pon nombre y email y marca la casilla.",
       sinElegir: "Todavía no has elegido opción.",
@@ -302,8 +302,9 @@
       historial.push({ role: "assistant", content: respuesta });
       if (aCarlo) pedirEmail(texto);
     } else {
-      historial.pop();
       pensando.textContent = T.aiError;
+      historial.push({ role: "assistant", content: "(AiCarlo no pudo contestar)" });
+      pedirEmail(texto);
     }
   }
 
@@ -323,7 +324,7 @@
       const ok = await enviar("propuesta-dudas", { cliente: P.cliente, email, duda: `${duda}\n\n────────\n\nCONVERSACIÓN CON AICARLO\n\n${conversacion}` }, f.querySelector("button"));
       const nota = document.createElement("p");
       nota.className = "ai-burbuja ai-bot";
-      nota.textContent = ok ? T.aiEnviado : T.aiError;
+      nota.textContent = ok ? T.aiEnviado : T.aiEnvioFallo;
       f.replaceWith(nota);
     });
   }
