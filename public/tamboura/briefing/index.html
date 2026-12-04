@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cómo trabajáis · bycarlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, de tú a tú, con humor contenido
+   IDEA: el mismo look de bycarlo.es: blanco, limpio, un solo verde neón
+   PICTURE: la propia pregunta, grande, sobre blanco
+   COLOUR and TYPE: blanco, casi negro #0E0E10, gris #6E6E73, neón #C8FF2E; Geist 600 + Geist Mono
+   LAYOUT: una columna tranquila, barra de progreso arriba, botones abajo */
+:root{color-scheme:light;--bg:#FFFFFF;--panel:#F5F5F5;--ink:#0E0E10;--mute:#6E6E73;--line:#E6E6E6;--neon:#C8FF2E;--gel:linear-gradient(180deg,#F4FFD2 0%,#DDFF7A 38%,#C8FF2E 62%,#A8E80F 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px max(5vw,16px) 0}
+.top-in{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:19px;letter-spacing:-.03em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px rgba(200,255,46,.7)}
+.tag{font:500 13px/1 "Geist Mono",monospace;color:var(--mute)}
+@media(max-width:520px){.tag{display:none}}
+.bar{max-width:720px;margin:16px auto 0;height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--neon);box-shadow:0 0 8px rgba(200,255,46,.8);transition:width .35s ease}
+</style>
+<header class="top">
+  <div class="top-in"><span class="brand"><span class="dot" aria-hidden="true"></span>bycarlo</span><span class="tag">Cuestionario para Tamboura</span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<style>
+main{padding:clamp(28px,6vw,64px) max(5vw,16px) 120px}
+form{max-width:720px;margin:auto}
+.count{font:500 12px/1 "Geist Mono",monospace;color:var(--mute);margin:0 0 14px}
+h1,h2{font-weight:500;line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,64px)}
+h2{font-size:clamp(32px,5.5vw,52px)}
+.intro{color:var(--mute);max-width:56ch;margin:0 0 36px}
+.q{border:0;padding:0;margin:0 0 34px}
+.q label[for],.q legend{display:block;font-weight:500;font-size:18px;letter-spacing:-.015em;line-height:1.3;margin:0 0 6px;padding:0}
+.help{color:var(--mute);font-size:15px;margin:0 0 12px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px 14px;border-radius:10px;transition:border-color .2s}
+textarea{resize:vertical;min-height:84px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:16px;transition:background .15s,border-color .15s,box-shadow .15s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--gel);border-color:#7FB000;box-shadow:inset 0 -2px 4px rgba(255,255,255,.45),0 2px 3px rgba(60,90,0,.2)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+<main>
+<form id="f" name="cuestionario-tamboura" method="POST" data-netlify="true" netlify-honeypot="web" novalidate>
+  <input type="hidden" name="form-name" value="cuestionario-tamboura">
+  <p hidden><label>No rellenar: <input name="web"></label></p>
+  <section class="step welcome" data-intro>
+    <p class="count">Toma 0</p>
+    <h1>¿Cómo trabajáis hoy?</h1>
+    <p class="intro">Antes de proponeros cómo mejorar el trabajo en equipo, quiero entender cómo lo hacéis ahora: cómo habláis, dónde guarda cada uno el material y qué os llega por email. No hay respuestas buenas ni malas, y podéis saltar lo que no sepáis.</p>
+  </section>
+<section class="step" data-step="0" hidden><p class="count">1 / 10</p><h2>Quién contesta</h2><p class="intro">Son cinco minutos. Con que conteste uno de los tres vale; si queréis, cada uno manda el suyo.</p><fieldset class="q"><legend>¿Quién contesta?</legend><div class="chips"><label class="chip"><input type="radio" name="nombre" value="Gael"><span>Gael</span></label><label class="chip"><input type="radio" name="nombre" value="María"><span>María</span></label><label class="chip"><input type="radio" name="nombre" value="Lautaro"><span>Lautaro</span></label></div></fieldset><fieldset class="q"><legend>Además de vosotros tres, ¿cada cuánto se suma gente de fuera?</legend><p class="help">Cámaras, sonido, montaje, otras productoras…</p><div class="chips"><label class="chip"><input type="radio" name="externos" value="Casi nunca"><span>Casi nunca</span></label><label class="chip"><input type="radio" name="externos" value="En algunos proyectos"><span>En algunos proyectos</span></label><label class="chip"><input type="radio" name="externos" value="En casi todos"><span>En casi todos</span></label></div></fieldset></section>
+<section class="step" data-step="1" hidden><p class="count">2 / 10</p><h2>Cómo habláis</h2><p class="intro">Entre vosotros y con quien trabaja con vosotros.</p><fieldset class="q"><legend>¿Por dónde habláis entre vosotros?</legend><p class="help">Marca todos los que uséis.</p><div class="chips"><label class="chip"><input type="checkbox" name="canales_equipo" value="Email"><span>Email</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="WhatsApp"><span>WhatsApp</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="Llamadas"><span>Llamadas</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="Telegram"><span>Telegram</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="Slack"><span>Slack</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="En persona"><span>En persona</span></label><label class="chip"><input type="checkbox" name="canales_equipo" value="Otro"><span>Otro</span></label></div></fieldset><fieldset class="q"><legend>¿Y con externos y clientes?</legend><div class="chips"><label class="chip"><input type="checkbox" name="canales_externos" value="Email"><span>Email</span></label><label class="chip"><input type="checkbox" name="canales_externos" value="WhatsApp"><span>WhatsApp</span></label><label class="chip"><input type="checkbox" name="canales_externos" value="Llamadas"><span>Llamadas</span></label><label class="chip"><input type="checkbox" name="canales_externos" value="Videollamada"><span>Videollamada</span></label><label class="chip"><input type="checkbox" name="canales_externos" value="Otro"><span>Otro</span></label></div></fieldset><div class="q"><label for="se_pierde">¿Qué se pierde o se lía más a menudo?</label><p class="help">Un archivo que nadie encuentra, una fecha que no llegó a todos, un email enterrado…</p><textarea id="se_pierde" name="se_pierde" rows="3"></textarea></div></section>
+<section class="step" data-step="2" hidden><p class="count">3 / 10</p><h2>Material y archivos</h2><p class="intro">Dónde vive lo que grabáis y cómo se mueve.</p><fieldset class="q"><legend>¿Dónde guardáis el material?</legend><div class="chips"><label class="chip"><input type="checkbox" name="donde_material" value="NAS"><span>NAS</span></label><label class="chip"><input type="checkbox" name="donde_material" value="Discos duros"><span>Discos duros</span></label><label class="chip"><input type="checkbox" name="donde_material" value="Google Drive"><span>Google Drive</span></label><label class="chip"><input type="checkbox" name="donde_material" value="Dropbox"><span>Dropbox</span></label><label class="chip"><input type="checkbox" name="donde_material" value="En cada ordenador"><span>En cada ordenador</span></label><label class="chip"><input type="checkbox" name="donde_material" value="Otro"><span>Otro</span></label></div></fieldset><div class="q"><label for="nas">¿Qué NAS tenéis?</label><p class="help">Marca y modelo si lo sabes (Synology, QNAP…). Si no, déjalo en blanco.</p><input type="text" id="nas" name="nas" autocomplete="off"></div><fieldset class="q"><legend>Fuera de la oficina no podéis entrar al NAS. Cuando necesitáis algo de él, ¿qué hacéis?</legend><p class="help">Marca lo que hagáis más a menudo.</p><div class="chips"><label class="chip"><input type="checkbox" name="nas_fuera" value="Esperamos a volver"><span>Esperamos a volver</span></label><label class="chip"><input type="checkbox" name="nas_fuera" value="Se lo pedimos a quien esté en la oficina"><span>Se lo pedimos a quien esté en la oficina</span></label><label class="chip"><input type="checkbox" name="nas_fuera" value="Llevamos copia en un disco"><span>Llevamos copia en un disco</span></label><label class="chip"><input type="checkbox" name="nas_fuera" value="Lo subimos antes a Drive o WeTransfer"><span>Lo subimos antes a Drive o WeTransfer</span></label><label class="chip"><input type="checkbox" name="nas_fuera" value="Otro"><span>Otro</span></label></div></fieldset><fieldset class="q"><legend>¿Cómo pasáis material a externos y clientes?</legend><div class="chips"><label class="chip"><input type="checkbox" name="envio_material" value="WeTransfer"><span>WeTransfer</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Google Drive"><span>Google Drive</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Dropbox"><span>Dropbox</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Enlace del NAS"><span>Enlace del NAS</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Vimeo"><span>Vimeo</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Disco en mano"><span>Disco en mano</span></label><label class="chip"><input type="checkbox" name="envio_material" value="Otro"><span>Otro</span></label></div></fieldset></section>
+<section class="step" data-step="3" hidden><p class="count">4 / 10</p><h2>Correo y calendario</h2><p class="intro">Para saber qué herramienta os encaja sin cambiar lo que ya funciona.</p><fieldset class="q"><legend>¿Qué correo usáis?</legend><div class="chips"><label class="chip"><input type="checkbox" name="correo" value="Gmail personal"><span>Gmail personal</span></label><label class="chip"><input type="checkbox" name="correo" value="info@ y produccion@ leídos desde Gmail"><span>info@ y produccion@ leídos desde Gmail</span></label><label class="chip"><input type="checkbox" name="correo" value="Outlook"><span>Outlook</span></label><label class="chip"><input type="checkbox" name="correo" value="Webmail del hosting"><span>Webmail del hosting</span></label><label class="chip"><input type="checkbox" name="correo" value="Otro"><span>Otro</span></label></div></fieldset><fieldset class="q"><legend>¿Quién lee produccion@?</legend><div class="chips"><label class="chip"><input type="checkbox" name="lee_produccion" value="Gael"><span>Gael</span></label><label class="chip"><input type="checkbox" name="lee_produccion" value="María"><span>María</span></label><label class="chip"><input type="checkbox" name="lee_produccion" value="Lautaro"><span>Lautaro</span></label></div></fieldset><fieldset class="q"><legend>¿Y info@?</legend><div class="chips"><label class="chip"><input type="checkbox" name="lee_info" value="Gael"><span>Gael</span></label><label class="chip"><input type="checkbox" name="lee_info" value="María"><span>María</span></label><label class="chip"><input type="checkbox" name="lee_info" value="Lautaro"><span>Lautaro</span></label><label class="chip"><input type="checkbox" name="lee_info" value="Nadie, casi no se usa"><span>Nadie, casi no se usa</span></label></div></fieldset><fieldset class="q"><legend>¿Dónde apuntáis rodajes, entregas y reuniones?</legend><p class="help">Marca todo lo que uséis.</p><div class="chips"><label class="chip"><input type="checkbox" name="calendario" value="Calendario de Google compartido"><span>Calendario de Google compartido</span></label><label class="chip"><input type="checkbox" name="calendario" value="Cada uno en su calendario"><span>Cada uno en su calendario</span></label><label class="chip"><input type="checkbox" name="calendario" value="En el grupo de WhatsApp"><span>En el grupo de WhatsApp</span></label><label class="chip"><input type="checkbox" name="calendario" value="En una pizarra o en papel"><span>En una pizarra o en papel</span></label><label class="chip"><input type="checkbox" name="calendario" value="En la cabeza de alguien"><span>En la cabeza de alguien</span></label></div></fieldset><div class="q"><label for="calendario_ideal">¿Qué os gustaría que tuviera un calendario de equipo?</label><p class="help">Ver quién está en cada rodaje, avisos antes de una entrega, que lo vean también los externos…</p><textarea id="calendario_ideal" name="calendario_ideal" rows="3"></textarea></div><div class="q"><label for="herramientas">¿Qué programas o suscripciones de pago tenéis ya?</label><p class="help">Adobe, Notion, algún programa de facturación…</p><textarea id="herramientas" name="herramientas" rows="3"></textarea></div></section>
+<section class="step" data-step="4" hidden><p class="count">5 / 10</p><h2>Cómo lleváis un proyecto</h2><p class="intro">Desde que alguien os escribe hasta que entregáis.</p><div class="q"><label for="flujo">Cuéntame por encima los pasos de un proyecto normal</label><p class="help">Quién recibe el encargo, quién presupuesta, dónde apuntáis tareas y fechas, cómo entregáis…</p><textarea id="flujo" name="flujo" rows="3"></textarea></div><fieldset class="q"><legend>¿Cómo hacéis los presupuestos?</legend><div class="chips"><label class="chip"><input type="radio" name="presupuestos" value="Excel o Word"><span>Excel o Word</span></label><label class="chip"><input type="radio" name="presupuestos" value="Una plantilla fija"><span>Una plantilla fija</span></label><label class="chip"><input type="radio" name="presupuestos" value="Un programa de facturación"><span>Un programa de facturación</span></label><label class="chip"><input type="radio" name="presupuestos" value="Cada vez de cero"><span>Cada vez de cero</span></label></div></fieldset><div class="q"><label for="tareas">¿Dónde apuntáis tareas, fechas y quién hace qué?</label><textarea id="tareas" name="tareas" rows="3"></textarea></div><fieldset class="q"><legend>Cuando mandáis un montaje al cliente, ¿cómo os llegan sus comentarios?</legend><div class="chips"><label class="chip"><input type="checkbox" name="comentarios_via" value="Email"><span>Email</span></label><label class="chip"><input type="checkbox" name="comentarios_via" value="WhatsApp"><span>WhatsApp</span></label><label class="chip"><input type="checkbox" name="comentarios_via" value="Llamada"><span>Llamada</span></label><label class="chip"><input type="checkbox" name="comentarios_via" value="En una reunión"><span>En una reunión</span></label><label class="chip"><input type="checkbox" name="comentarios_via" value="Comentarios en Vimeo"><span>Comentarios en Vimeo</span></label><label class="chip"><input type="checkbox" name="comentarios_via" value="Otro"><span>Otro</span></label></div></fieldset><fieldset class="q"><legend>¿Cuántas rondas de cambios suele haber?</legend><div class="chips"><label class="chip"><input type="radio" name="rondas" value="Una"><span>Una</span></label><label class="chip"><input type="radio" name="rondas" value="Dos"><span>Dos</span></label><label class="chip"><input type="radio" name="rondas" value="Tres"><span>Tres</span></label><label class="chip"><input type="radio" name="rondas" value="Más de tres"><span>Más de tres</span></label></div></fieldset><div class="q"><label for="comentarios_pesado">¿Qué es lo más pesado de las correcciones?</label><p class="help">Comentarios sueltos sin minuto, cambios que se contradicen, perder la pista de qué está hecho…</p><textarea id="comentarios_pesado" name="comentarios_pesado" rows="3"></textarea></div><fieldset class="q"><legend>¿Cómo les mandáis la hoja de ruta a los externos?</legend><p class="help">Horarios, localización, contactos y material de cada jornada.</p><div class="chips"><label class="chip"><input type="checkbox" name="hoja_ruta" value="Email"><span>Email</span></label><label class="chip"><input type="checkbox" name="hoja_ruta" value="WhatsApp"><span>WhatsApp</span></label><label class="chip"><input type="checkbox" name="hoja_ruta" value="PDF"><span>PDF</span></label><label class="chip"><input type="checkbox" name="hoja_ruta" value="Google Docs o Sheets"><span>Google Docs o Sheets</span></label><label class="chip"><input type="checkbox" name="hoja_ruta" value="Por teléfono"><span>Por teléfono</span></label><label class="chip"><input type="checkbox" name="hoja_ruta" value="No hacemos hoja de ruta"><span>No hacemos hoja de ruta</span></label></div></fieldset></section>
+<section class="step" data-step="5" hidden><p class="count">6 / 10</p><h2>Lo que os llega</h2><p class="intro">Con esto preparo las preguntas frecuentes de la web y las respuestas automáticas.</p><fieldset class="q"><legend>¿Qué emails os llegan más a menudo?</legend><div class="chips"><label class="chip"><input type="checkbox" name="tipos_email" value="Presupuestos de proyecto"><span>Presupuestos de proyecto</span></label><label class="chip"><input type="checkbox" name="tipos_email" value="Alquiler de material"><span>Alquiler de material</span></label><label class="chip"><input type="checkbox" name="tipos_email" value="Otras productoras que quieren colaborar"><span>Otras productoras que quieren colaborar</span></label><label class="chip"><input type="checkbox" name="tipos_email" value="Gente que quiere trabajar con vosotros"><span>Gente que quiere trabajar con vosotros</span></label><label class="chip"><input type="checkbox" name="tipos_email" value="Prensa o festivales"><span>Prensa o festivales</span></label><label class="chip"><input type="checkbox" name="tipos_email" value="Comerciales y spam"><span>Comerciales y spam</span></label></div></fieldset><fieldset class="q"><legend>¿Qué tipo de trabajos os gustaría que os llegaran más?</legend><p class="help">Con esto ordeno los servicios en la web y en el formulario.</p><div class="chips"><label class="chip"><input type="checkbox" name="quereis_mas" value="Programas de TV"><span>Programas de TV</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Cine y documental"><span>Cine y documental</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Spots"><span>Spots</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Contenido de marca"><span>Contenido de marca</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Piezas para redes"><span>Piezas para redes</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Vídeo corporativo o institucional"><span>Vídeo corporativo o institucional</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Eventos"><span>Eventos</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Videoclips"><span>Videoclips</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Postproducción"><span>Postproducción</span></label><label class="chip"><input type="checkbox" name="quereis_mas" value="Alquiler de material"><span>Alquiler de material</span></label></div></fieldset><div class="q"><label for="dudas">¿Qué os preguntan siempre?</label><p class="help">Escribe las dudas tal cual os llegan: precios, plazos, si os desplazáis, qué incluye…</p><textarea id="dudas" name="dudas" rows="3"></textarea></div><div class="q"><label for="quien_contesta">¿Quién contesta normalmente?</label><input type="text" id="quien_contesta" name="quien_contesta" autocomplete="off"></div></section>
+<section class="step" data-step="6" hidden><p class="count">7 / 10</p><h2>Marcas en vuestros programas</h2><p class="intro">Cuando una marca aparece en lo que hacéis para la tele.</p><fieldset class="q"><legend>¿Cada cuánto colaboráis con marcas?</legend><div class="chips"><label class="chip"><input type="radio" name="marcas_frecuencia" value="Casi nunca"><span>Casi nunca</span></label><label class="chip"><input type="radio" name="marcas_frecuencia" value="Alguna vez al año"><span>Alguna vez al año</span></label><label class="chip"><input type="radio" name="marcas_frecuencia" value="Casi todas las temporadas"><span>Casi todas las temporadas</span></label></div></fieldset><fieldset class="q"><legend>¿Cómo llegan?</legend><div class="chips"><label class="chip"><input type="checkbox" name="marcas_origen" value="Nos buscan ellas"><span>Nos buscan ellas</span></label><label class="chip"><input type="checkbox" name="marcas_origen" value="Las buscamos nosotros"><span>Las buscamos nosotros</span></label><label class="chip"><input type="checkbox" name="marcas_origen" value="A través de la cadena"><span>A través de la cadena</span></label><label class="chip"><input type="checkbox" name="marcas_origen" value="Por agencias"><span>Por agencias</span></label></div></fieldset><fieldset class="q"><legend>¿Qué tipo de colaboración hacéis?</legend><div class="chips"><label class="chip"><input type="checkbox" name="marcas_formato" value="Mención en el programa"><span>Mención en el programa</span></label><label class="chip"><input type="checkbox" name="marcas_formato" value="Producto en plano"><span>Producto en plano</span></label><label class="chip"><input type="checkbox" name="marcas_formato" value="Pieza o cápsula patrocinada"><span>Pieza o cápsula patrocinada</span></label><label class="chip"><input type="checkbox" name="marcas_formato" value="Contenido para sus redes"><span>Contenido para sus redes</span></label><label class="chip"><input type="checkbox" name="marcas_formato" value="Otro"><span>Otro</span></label></div></fieldset><fieldset class="q"><legend>¿Tenéis tarifas o un dossier para marcas?</legend><div class="chips"><label class="chip"><input type="radio" name="marcas_dossier" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="marcas_dossier" value="No"><span>No</span></label><label class="chip"><input type="radio" name="marcas_dossier" value="Algo a medias"><span>Algo a medias</span></label></div></fieldset><div class="q"><label for="marcas_mejorar">¿Qué os gustaría mejorar de esto?</label><p class="help">Conseguir más marcas, presentar mejor los programas, cerrar acuerdos más rápido…</p><textarea id="marcas_mejorar" name="marcas_mejorar" rows="3"></textarea></div></section>
+<section class="step" data-step="7" hidden><p class="count">8 / 10</p><h2>Alquiler de material</h2><p class="intro">Por si tiene sentido un presupuestador en la web.</p><fieldset class="q"><legend>¿Alquiláis material a otros?</legend><div class="chips"><label class="chip"><input type="radio" name="alquilais" value="Sí, a menudo"><span>Sí, a menudo</span></label><label class="chip"><input type="radio" name="alquilais" value="A veces"><span>A veces</span></label><label class="chip"><input type="radio" name="alquilais" value="No"><span>No</span></label></div></fieldset><fieldset class="q"><legend>¿Tenéis contrato de alquiler?</legend><div class="chips"><label class="chip"><input type="radio" name="contrato" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="contrato" value="No"><span>No</span></label><label class="chip"><input type="radio" name="contrato" value="Depende del cliente"><span>Depende del cliente</span></label></div></fieldset><fieldset class="q"><legend>¿Tenéis precios cerrados del material?</legend><div class="chips"><label class="chip"><input type="radio" name="tarifas" value="Sí, por día"><span>Sí, por día</span></label><label class="chip"><input type="radio" name="tarifas" value="Sí, por día y por semana"><span>Sí, por día y por semana</span></label><label class="chip"><input type="radio" name="tarifas" value="Depende de cada caso"><span>Depende de cada caso</span></label><label class="chip"><input type="radio" name="tarifas" value="No"><span>No</span></label></div></fieldset><fieldset class="q"><legend>¿Os interesaría que se pudiera presupuestar y reservar desde la web?</legend><div class="chips"><label class="chip"><input type="radio" name="presupuestador" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="presupuestador" value="Quizá"><span>Quizá</span></label><label class="chip"><input type="radio" name="presupuestador" value="No"><span>No</span></label></div></fieldset><div class="q"><label for="lista_material">Si tenéis una lista del material, pégala o dime dónde está</label><textarea id="lista_material" name="lista_material" rows="3"></textarea></div></section>
+<section class="step" data-step="8" hidden><p class="count">9 / 10</p><h2>Inteligencia artificial</h2><p class="intro">Para saber con qué contáis ya y no duplicar herramientas.</p><fieldset class="q"><legend>¿Qué IAs usáis?</legend><p class="help">Marca todas, aunque sea de vez en cuando.</p><div class="chips"><label class="chip"><input type="checkbox" name="ias" value="ChatGPT"><span>ChatGPT</span></label><label class="chip"><input type="checkbox" name="ias" value="Claude"><span>Claude</span></label><label class="chip"><input type="checkbox" name="ias" value="Gemini"><span>Gemini</span></label><label class="chip"><input type="checkbox" name="ias" value="Copilot"><span>Copilot</span></label><label class="chip"><input type="checkbox" name="ias" value="Perplexity"><span>Perplexity</span></label><label class="chip"><input type="checkbox" name="ias" value="Las de Adobe (Firefly, Premiere)"><span>Las de Adobe (Firefly, Premiere)</span></label><label class="chip"><input type="checkbox" name="ias" value="Para transcribir o subtitular"><span>Para transcribir o subtitular</span></label><label class="chip"><input type="checkbox" name="ias" value="Ninguna"><span>Ninguna</span></label></div></fieldset><div class="q"><label for="ias_pago">¿Cuáles pagáis y cuáles usáis gratis?</label><p class="help">Por ejemplo: ChatGPT de pago Lautaro, Gemini gratis el resto…</p><textarea id="ias_pago" name="ias_pago" rows="3"></textarea></div><div class="q"><label for="ias_para">¿Para qué las usáis?</label><p class="help">Escribir emails, guiones, presupuestos, transcribir, ideas…</p><textarea id="ias_para" name="ias_para" rows="3"></textarea></div><fieldset class="q"><legend>¿Os plantearíais un plan de equipo de alguna IA para los tres?</legend><p class="help">Un plan de equipo comparte proyectos y documentos y se conecta con el correo y el Drive.</p><div class="chips"><label class="chip"><input type="radio" name="ias_equipo" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="ias_equipo" value="Quizá, según precio"><span>Quizá, según precio</span></label><label class="chip"><input type="radio" name="ias_equipo" value="No"><span>No</span></label></div></fieldset></section>
+<section class="step" data-step="9" hidden><p class="count">10 / 10</p><h2>Para terminar</h2><p class="intro">Lo que no ha salido y queráis contarme.</p><div class="q"><label for="mas_facil">¿Qué os gustaría que fuera más fácil en vuestro día a día?</label><textarea id="mas_facil" name="mas_facil" rows="3"></textarea></div><div class="q"><label for="deseos">Si pudierais pedir lo que quisierais, ¿qué os gustaría tener?</label><p class="help">Una herramienta, una forma de trabajar, algo que hayáis visto en otra productora…</p><textarea id="deseos" name="deseos" rows="3"></textarea></div><div class="q"><label for="algo_mas">¿Algo más?</label><textarea id="algo_mas" name="algo_mas" rows="3"></textarea></div></section>
+
+  <section class="step done" data-done hidden>
+    <p class="count">Corten</p>
+    <h2>¡Gracias!</h2>
+    <p class="intro" id="doneMsg">Ya tengo vuestras respuestas. Con esto os preparo la propuesta de trabajo en equipo.</p>
+    <div id="fallback" hidden>
+      <p class="help">No se ha podido enviar desde aquí. Copia las respuestas y mándamelas por email o WhatsApp.</p>
+      <textarea id="dump" rows="8" readonly></textarea>
+      <button type="button" class="btn" id="copy">Copiar respuestas</button>
+    </div>
+  </section>
+</form>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:28px max(5vw,16px) 22px}
+.nav-in{max-width:720px;margin:auto;display:flex;justify-content:space-between;gap:12px}
+.btn{position:relative;overflow:hidden;isolation:isolate;font:500 15px/1 Geist,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;cursor:pointer;border:1px solid #7FB000;background:var(--gel);color:var(--ink);box-shadow:inset 0 -3px 6px rgba(255,255,255,.45),0 2px 3px rgba(60,90,0,.25);transition:transform .12s,box-shadow .2s}
+.btn::before{content:"";position:absolute;left:7%;right:7%;top:1px;height:50%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08));z-index:-1;pointer-events:none}
+.btn:hover{box-shadow:inset 0 -3px 6px rgba(255,255,255,.45),0 2px 3px rgba(60,90,0,.25),0 0 0 4px rgba(200,255,46,.25)}
+.btn:active{transform:translateY(1px) scale(.98)}
+
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.5;cursor:wait}
+#copy{margin-top:14px}
+.step{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<nav class="nav" aria-label="Pasos">
+  <div class="nav-in">
+    <button type="button" class="btn ghost" id="prev" hidden>Atrás</button>
+    <span></span>
+    <button type="button" class="btn" id="next">Empezar</button>
+  </div>
+</nav>
+
+<script>
+{
+const f=document.getElementById('f');
+const steps=[...f.querySelectorAll('.step')];
+const last=steps.length-2; // índice del último paso con preguntas
+const prev=document.getElementById('prev'),next=document.getElementById('next'),bar=document.getElementById('bar');
+let cur=0;
+function show(i){
+  steps[cur].hidden=true;cur=i;steps[cur].hidden=false;
+  prev.hidden=cur===0||cur===steps.length-1;
+  next.hidden=cur===steps.length-1;
+  next.textContent=cur===0?'Empezar':cur===last?'Enviar':'Siguiente';
+  bar.style.width=(cur/(steps.length-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  const first=steps[cur].querySelector('input[type=text],textarea');
+  if(first&&cur>0)setTimeout(()=>first.focus({preventScroll:true}),350);
+}
+function answers(){
+  const fd=new FormData(f),out=new URLSearchParams();
+  for(const k of new Set(fd.keys()))out.append(k,fd.getAll(k).join(', '));
+  return out;
+}
+function dumpText(){
+  const lines=[];
+  f.querySelectorAll('.q').forEach(q=>{
+    const label=(q.querySelector('label[for],legend')||{}).textContent;
+    const vals=[...q.querySelectorAll('input:checked')].map(i=>i.value);
+    const t=q.querySelector('input[type=text],textarea');
+    const v=t?t.value.trim():vals.join(', ');
+    if(v)lines.push(label+'\n'+v+'\n');
+  });
+  return lines.join('\n')||'(sin respuestas)';
+}
+async function send(){
+  next.disabled=true;next.textContent='Enviando…';
+  let ok=false;
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:answers().toString()});
+    ok=r.ok;
+  }catch(e){ok=false}
+  next.disabled=false;
+  if(!ok){document.getElementById('fallback').hidden=false;document.getElementById('dump').value=dumpText();document.getElementById('doneMsg').textContent='Ya casi está.'}
+  show(steps.length-1);
+}
+next.addEventListener('click',()=>{cur===last?send():show(cur+1)});
+prev.addEventListener('click',()=>show(cur-1));
+f.addEventListener('submit',e=>e.preventDefault());
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='text'){e.preventDefault();next.click()}});
+document.getElementById('copy').addEventListener('click',async e=>{
+  const ta=document.getElementById('dump');
+  try{await navigator.clipboard.writeText(ta.value);e.target.textContent='Copiado'}catch(err){ta.select();e.target.textContent='Selecciónalo y copia'}
+});
+show(0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{
+  "slug": "tamboura",
+  "cliente": "Tamboura Films",
+  "proyecto": "Web de Tamboura",
+  "titular": "Remate WOW, actualizada y para todos.",
+  "fecha": "2026-12-04",
+  "trato": "vosotros",
+  "partida": [
+    "La web ya está limpia, sin malware, con WordPress y los plugins al día y el hosting respirando. Es la primera vez que os pasa algo así, así que nada de mantenimientos mensuales. Toca rematarla.",
+    "Porque tiene unos cuantos problemas más. Hay bastantes fallos de SEO que hacen que Google no os enseñe como debería, y cosas que quedaron a medias cuando se terminó la web.",
+    "Y tiene margen para mucho más. Enseñar vuestros trabajos como se merecen, salir cuando alguien busca una productora en Google (o se lo pregunta a ChatGPT) y que los contactos os lleguen ordenados."
+  ],
+  "opciones": [
+    {
+      "id": "1",
+      "nombre": "Remate",
+      "resumen": "Lo técnico que quedaba pendiente y la web con el diseño que se merece. Por fases y sin parar nada.",
+      "items": [
+        {
+          "titulo": "Actualizar PHP",
+          "texto": "Pasar el hosting a una versión con soporte, comprobando antes que la web y los plugins son compatibles."
+        },
+        {
+          "titulo": "Revisar Google Analytics",
+          "texto": "Que esté bien instalado, que mida las visitas y los contactos del formulario y que tengáis acceso."
+        },
+        {
+          "titulo": "Arreglos",
+          "texto": "Revisar y corregir lo que quedó mal al terminar la web, como errores, partes rotas y la versión móvil."
+        },
+        {
+          "titulo": "Diseño y navegación",
+          "texto": "Ordenar la web para que quien entra encuentre rápido quiénes sois, qué hacéis y cómo contactaros."
+        },
+        {
+          "titulo": "Fichas de trabajos",
+          "texto": "Cada proyecto con su página, con la descripción, fotos del rodaje si las hay y enlaces a los vídeos o a los programas emitidos, por ejemplo en la TVG."
+        },
+        {
+          "titulo": "SEO y velocidad",
+          "texto": "Que Google entienda bien la web (títulos, descripciones y ficha de Google) y que cargue rápido."
+        }
+      ],
+      "precio": 450,
+      "max_cuotas": 5
+    },
+    {
+      "id": "2",
+      "nombre": "Remate WOW",
+      "resumen": "Todo lo de la opción 1, y además una web que trabaja sola. Contactos ordenados, vídeos que se publican solos y lista para que también os encuentren los robots (ChatGPT, Gemini, Claude…).",
+      "items": [
+        {
+          "titulo": "Formulario por pasos y respuestas automáticas",
+          "texto": "La primera pantalla pregunta el motivo (proyecto, producción, marca, alquiler, trabajar con vosotros o escribir a María) y cada camino tiene sus preguntas. Al enviarlo, les llega al momento un email cuidado y adaptado a su caso, y a vosotros el contacto ya ordenado."
+        },
+        {
+          "titulo": "YouTube y web conectados",
+          "texto": "El canal ordenado por programas y tipos de trabajo, y cada vídeo nuevo crea solo su ficha en la web, lista para Google."
+        },
+        {
+          "titulo": "Preguntas frecuentes de verdad",
+          "texto": "Una página hecha con las dudas que más os llegan por email, para que la gente tenga la respuesta antes de escribiros."
+        },
+        {
+          "titulo": "Página para agentes de IA (GEO)",
+          "texto": "Para que los asistentes de IA entiendan quiénes sois, qué hacéis y dónde, y os recomienden cuando alguien pregunte por una productora en Galicia."
+        },
+        {
+          "titulo": "Presupuestador de alquiler",
+          "texto": "Si tenéis tarifas cerradas, eligen equipo y días, ven el precio y os mandan la reserva."
+        }
+      ],
+      "precio": 850,
+      "destacada": true,
+      "max_cuotas": 6
+    }
+  ],
+  "opcionales": [],
+  "tabla": [
+    {
+      "texto": "Actualizar PHP y revisar Analytics",
+      "en": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "texto": "Arreglos, diseño y navegación",
+      "en": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "texto": "Fichas de trabajos",
+      "en": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "texto": "SEO y velocidad",
+      "en": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "texto": "Formulario por pasos y respuestas automáticas",
+      "en": [
+        "2"
+      ]
+    },
+    {
+      "texto": "YouTube y web conectados",
+      "en": [
+        "2"
+      ]
+    },
+    {
+      "texto": "Preguntas frecuentes y página para agentes de IA",
+      "en": [
+        "2"
+      ]
+    },
+    {
+      "texto": "Presupuestador de alquiler",
+      "en": [
+        "2"
+      ]
+    }
+  ],
+  "condiciones": [
+    {
+      "t": "Cuándo empiezo",
+      "v": "Cuando queráis. Propongo arrancar por el diseño y la UX/UI, la semana que viene o ya en enero de 2027."
+    },
+    {
+      "t": "Pago",
+      "v": "Vosotros elegís en cuántas cuotas, hasta cinco en Remate y hasta seis en Remate WOW."
+    },
+    {
+      "t": "No incluye",
+      "v": "Fotos o vídeos nuevos, textos que tengáis que darme vosotros, licencias o plugins de pago, hosting y dominio."
+    },
+    {
+      "t": "Necesito",
+      "v": "Acceso a WordPress, al hosting y al canal de YouTube, los textos y fotos de cada trabajo y una persona de contacto."
+    }
+  ],
+  "pasos": [
+    "Elegid opción y cuotas y aceptadla aquí abajo, o escribidme lo que queráis ajustar.",
+    "Quedamos un rato y lo concretamos.",
+    "Arranco por el diseño y la UX/UI y os voy enseñando cada fase."
+  ],
+  "sticker": "robots included"
+}

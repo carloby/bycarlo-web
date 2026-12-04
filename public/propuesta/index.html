@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Propuesta · bycarlo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/propuesta/propuesta.css">
+</head>
+<body>
+  <!-- Cabecera -->
+  <header class="top wrap">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>bycarlo</a>
+    <div class="top-actions">
+      <span class="meta" id="meta-fecha"></span>
+      <button class="btn btn-neon" type="button" id="pdf">Descargar PDF</button>
+    </div>
+  </header>
+
+  <main id="propuesta" aria-live="polite">
+    <p class="wrap loading" id="estado">Cargando la propuesta…</p>
+  </main>
+
+  <!-- Formularios ocultos para que Netlify los detecte al desplegar -->
+  <form name="propuesta-aceptada" method="POST" data-netlify="true" netlify-honeypot="apodo" hidden>
+    <input name="propuesta"><input name="cliente"><input name="opcion"><input name="opcionales"><input name="cuotas">
+    <input name="total"><input name="nombre"><input name="email"><input name="acepto"><input name="apodo">
+  </form>
+  <form name="propuesta-dudas" method="POST" data-netlify="true" netlify-honeypot="apodo" hidden>
+    <input name="propuesta"><input name="cliente"><input name="nombre"><input name="email"><textarea name="duda"></textarea><input name="apodo">
+  </form>
+
+  <script src="/propuesta/propuesta.js" defer></script>
+</body>
+</html>

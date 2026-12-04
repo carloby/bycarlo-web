@@ -21,6 +21,24 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Propuestas para clientes: /<cliente>/propuesta sirve siempre la misma página,
+# que lee sus datos de /propuestas/<cliente>.json. No se indexan.
+[[redirects]]
+  from = "/:cliente/propuesta"
+  to = "/propuesta/index.html"
+  status = 200
+
+[[headers]]
+  for = "/propuesta/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/propuestas/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
 # Imágenes de proyectos que Netlify puede traer de Behance y servir optimizadas desde bycarlo.es
 [images]
   remote_images = ["https://mir-s3-cdn-cf\\.behance\\.net/.*"]
