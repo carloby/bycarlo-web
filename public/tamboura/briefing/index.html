@@ -16,13 +16,13 @@
    LAYOUT: una columna tranquila, barra de progreso arriba, botones abajo */
 :root{color-scheme:light;--bg:#FFFFFF;--panel:#F5F5F5;--ink:#0E0E10;--mute:#6E6E73;--line:#E6E6E6;--neon:#C8FF2E;--gel:linear-gradient(180deg,#F4FFD2 0%,#DDFF7A 38%,#C8FF2E 62%,#A8E80F 100%)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse 80% 90% at 30% 30%,#FFFFFF 0%,#FCFCFD 40%,#F3F3F5 100%) fixed,var(--bg);min-height:100vh;color:var(--ink);font:17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px max(5vw,16px) 0}
+.top{position:relative;z-index:2;background:transparent;padding:18px max(5vw,16px) 0}
 .top-in{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:19px;letter-spacing:-.03em}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px rgba(200,255,46,.7)}
@@ -92,7 +92,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--ink);outline-offse
 </main>
 
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:28px max(5vw,16px) 22px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:transparent;padding:28px max(5vw,16px) 22px}
 .nav-in{max-width:720px;margin:auto;display:flex;justify-content:space-between;gap:12px}
 .btn{position:relative;overflow:hidden;isolation:isolate;font:500 15px/1 Geist,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;cursor:pointer;border:1px solid #7FB000;background:var(--gel);color:var(--ink);box-shadow:inset 0 -3px 6px rgba(255,255,255,.45),0 2px 3px rgba(60,90,0,.25);transition:transform .12s,box-shadow .2s}
 .btn::before{content:"";position:absolute;left:7%;right:7%;top:1px;height:50%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08));z-index:-1;pointer-events:none}
