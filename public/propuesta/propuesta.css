@@ -137,7 +137,7 @@ b, strong { font-weight: 500; }
 .campo label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
 .campo input, .campo textarea { width: 100%; font: 400 16px/1.4 var(--f); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 .campo textarea { min-height: 96px; resize: vertical; }
-.campo input:focus, .campo textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
+.campo input:focus, .campo textarea:focus { outline: 0; border-color: var(--ink); }
 .check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 15px; cursor: pointer; }
 .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); }
 .aviso { font-size: 15px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
