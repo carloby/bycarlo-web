@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bycarlo · Webs que venden, tiendas y automatizaciones</title>
+<meta name="description" content="Dime qué vendes y te digo qué web necesitas. Habla con AiCarlo, mi versión IA: contesta como yo, al grano y con precios.">
+<!-- QUITAR esta línea el día del lanzamiento: mientras esté, Google no indexa la web. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:title" content="bycarlo · Dime qué vendes y te digo qué web necesitas">
+<meta property="og:description" content="Habla con AiCarlo, mi versión IA: contesta como yo, al grano y con precios.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent))document.documentElement.classList.add("apple")</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#chat">Ir al chat</a>
+
+<header class="site-header wrap">
+  <a class="logo" href="/">bycarlo<span class="logo-dot">.</span></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#casos">Casos</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#plantillas">Plantillas</a>
+    <a class="btn btn-light btn-sm" href="#pedido" data-pedido="">Empezar proyecto</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <section class="hero wrap">
+    <div class="hero-head">
+      <p class="eyebrow">Web · Tiendas · Automatización</p>
+      <h1>Dime qué vendes y te digo qué web necesitas.</h1>
+      <p class="hero-greeting">Hola, soy AiCarlo, la versión IA de Carlo. Contesto como ella, solo que sin pausas para el café. Cuéntame qué necesita tu negocio y te digo por dónde empezar.</p>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversación con AiCarlo"></div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="msg">Escribe tu mensaje para AiCarlo</label>
+        <input id="msg" name="msg" type="text" maxlength="600" placeholder="Escribe qué necesitas…" enterkeyhint="send">
+        <button class="send" type="submit" aria-label="Enviar mensaje">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-canned="web">Quiero una web que venda</button>
+        <button type="button" class="chip" data-canned="revisa">¿Por qué mi web no vende?</button>
+        <button type="button" class="chip" data-canned="auto">Automatiza mi negocio</button>
+        <button type="button" class="chip" data-canned="precio">¿Cuánto cuesta?</button>
+        <button type="button" class="chip" data-canned="horoscopo">Mi horóscopo web</button>
+      </div>
+
+      <p class="disclaimer">AiCarlo es una IA y puede equivocarse. El presupuesto final te lo confirma Carlo, la de carne y hueso.</p>
+      <noscript><p class="disclaimer">El chat necesita JavaScript. Si lo tienes desactivado, escríbeme a carloby@gmail.com.</p></noscript>
+    </div>
+
+    <ol class="steps">
+      <li><span class="step-n">01</span><span class="step-t">Me cuentas qué necesita tu negocio.</span></li>
+      <li><span class="step-n">02</span><span class="step-t">Te digo qué te hace falta y cuánto cuesta.</span></li>
+      <li><span class="step-n">03</span><span class="step-t">Si te encaja, te lo mando resumido al correo.</span></li>
+    </ol>
+
+    <div class="links">
+      <!-- PENDIENTE: enlaces reales de Instagram y LinkedIn -->
+      <a class="pill" href="https://instagram.com/" rel="noopener">Instagram <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      <a class="pill" href="https://linkedin.com/" rel="noopener">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      <a class="pill" href="#plantillas">Tienda de plantillas <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="casos">
+    <div class="section-head">
+      <h2>Para quien no tiene ganas de chatear.</h2>
+      <p>Algunos de los proyectos que he hecho.</p>
+    </div>
+    <div class="grid">
+      <!-- PENDIENTE: imagen, resultado y permiso del cliente en cada caso -->
+      <article class="case">
+        <a class="case-img" href="https://kabukiartesania.com/" target="_blank" rel="noopener">
+          <img src="/.netlify/images?url=https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/e0a3b9234278097.6968cf0c14a1c.jpg&w=900&fm=webp" width="900" height="544" loading="lazy" alt="La tienda de Kabuki Artesanía en una pantalla: piezas de cerámica sobre fondo blanco">
+        </a>
+        <div class="case-body">
+          <p class="kicker">Cerámica contemporánea · Tienda online</p>
+          <h3>Kabuki Artesanía</h3>
+          <p class="muted">Diseñé y monté su tienda en WordPress cuando trabajaba en Softic: catálogo, carrito y pagos, con cada pieza tratada como en una galería.</p>
+          <p class="case-result"><a href="https://kabukiartesania.com/" target="_blank" rel="noopener">Ver la tienda ↗</a></p>
+        </div>
+      </article>
+      <article class="case">
+        <a class="case-img" href="https://tambourafilms.com/" target="_blank" rel="noopener">
+          <img src="/img/tamboura.webp" width="1200" height="725" loading="lazy" alt="Portada de Tamboura Films: fila de series de televisión con scroll horizontal, al estilo de una plataforma de streaming">
+        </a>
+        <div class="case-body">
+          <p class="kicker">Productora audiovisual · WordPress a medida</p>
+          <h3>Tamboura Films</h3>
+          <p class="muted">Diseño, desarrollo y código a medida en WordPress. Una web con experiencia de plataforma de streaming: filas de títulos, tráilers en reproducción automática y una ficha para cada película y serie que el equipo edita sin tocar código. Proyecto realizado en Softic.</p>
+          <p class="muted">La web que acompaña el estreno de <em>Adiós, ríos</em> en Seminci 2026.</p>
+          <p class="case-result"><a href="https://tambourafilms.com/" target="_blank" rel="noopener">Ver la web ↗</a></p>
+        </div>
+      </article>
+      <article class="case">
+        <a class="case-img" href="https://jhamiluv.com/" target="_blank" rel="noopener">
+          <img src="/img/jhamiluv.webp" width="800" height="484" loading="lazy" alt="Catálogo de la tienda Jhamiluv: un modelo con joyas de plata y tres piezas sobre fondo blanco, en blanco y negro">
+        </a>
+        <div class="case-body">
+          <p class="kicker">Joyería contemporánea · Tienda online</p>
+          <h3>Jhamiluv</h3>
+          <p class="muted">Diseñé y monté su tienda en WooCommerce: catálogo por colecciones, compra rápida desde el listado y piezas por encargo, con una estética editorial en blanco y negro para que mande la joya.</p>
+          <p class="case-result"><a href="https://jhamiluv.com/" target="_blank" rel="noopener">Ver la tienda ↗</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="paquetes">
+    <div class="section-head">
+      <h2>Tres paquetes. Precios a la vista.</h2>
+      <p>Sin «pide presupuesto» para luego llevarte el susto.</p>
+    </div>
+    <div class="grid grid-stretch">
+      <article class="pack">
+        <h3>Web que vende</h3>
+        <p class="muted">Para empezar a captar clientes ya.</p>
+        <ul>
+          <li>Landing de una página en Framer</li>
+          <li>Textos, formulario y analítica</li>
+          <li>Entregada en una semana</li>
+        </ul>
+        <p class="price">desde 900 €</p>
+        <a class="btn btn-gray" href="#pedido" data-pedido="web">Lo quiero</a>
+      </article>
+      <article class="pack pack-featured">
+        <p class="tag">Con carrito</p>
+        <h3>Tienda online</h3>
+        <p class="muted">Para vender productos sin depender de nadie.</p>
+        <ul>
+          <li>Tienda en Shopify o WooCommerce</li>
+          <li>Catálogo, pagos y envíos</li>
+          <li>Textos de producto que explican y venden</li>
+        </ul>
+        <p class="price">desde 2.500 €</p>
+        <a class="btn btn-dark" href="#pedido" data-pedido="tienda">Lo quiero</a>
+      </article>
+      <article class="pack">
+        <h3>Plan mensual</h3>
+        <p class="muted">Para que tu web no se quede en 2026.</p>
+        <ul>
+          <li>Blog, newsletter y piezas para redes</li>
+          <li>Web actualizada y con copias</li>
+          <li>Informe cada mes</li>
+        </ul>
+        <p class="price">desde 450 €/mes</p>
+        <a class="btn btn-gray" href="#pedido" data-pedido="mensual">Lo quiero</a>
+      </article>
+    </div>
+    <div class="extras">
+      <p class="muted">¿No tienes logo, o el que tienes no vale? Te hago uno básico como extra: una propuesta, sin rondas de cambios. <strong>200 €</strong></p>
+      <p class="muted">¿No lo tienes claro? Empieza por una auditoría exprés: reviso tu web y te mando un vídeo con diez mejoras. <a href="#pedido" data-pedido="auditoria"><strong>150 €</strong></a></p>
+    </div>
+  </section>
+
+  <section class="wrap band-wrap" id="plantillas">
+    <div class="band">
+      <div class="band-text">
+        <h2>¿Prefieres montártelo tú?</h2>
+        <p>Plantillas de Framer y assets listos para usar. Sí, también te vendo eso.</p>
+      </div>
+      <!-- PENDIENTE: enlace real de la tienda. Mientras esté vacía, mejor ocultar esta sección entera. -->
+      <a class="btn btn-dark btn-lg" href="#plantillas">Ver la tienda <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section wrap about" id="contacto">
+    <div class="about-photo">
+      <picture>
+        <source srcset="/img/carlo.webp" type="image/webp">
+        <img src="/img/carlo.jpg" width="900" height="1200" loading="lazy" alt="Carlo tumbada sobre el váter de un baño completamente rojo, con abrigo de pelo y las botas apoyadas en la pared">
+      </picture>
+    </div>
+    <div class="about-text">
+      <h2>Soy Carlo, la de verdad.</h2>
+      <p class="lead muted">Diseño webs, tiendas y automatizaciones para negocios que quieren vender más y trabajar menos. Como yo.</p>
+      <div class="about-cta">
+        <a class="btn btn-accent btn-lg" href="#pedido" data-pedido="">Empezar proyecto</a>
+        <span class="muted small">Me cuentas qué necesitas y te mando la propuesta con precio cerrado. ¿Es otra cosa? <a data-email-link href="mailto:carloby@gmail.com">Escríbeme</a>.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p>© 2026 bycarlo</p>
+    <nav class="footer-nav" aria-label="Pie">
+      <a href="https://instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="#plantillas">Tienda</a>
+      <a class="dim" href="/aviso-legal.html">Aviso legal</a>
+      <a class="dim" href="/privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Ventana de pedido: la abren los botones "Lo quiero" y "Empezar proyecto". Netlify la detecta como formulario "pedido". -->
+<dialog class="pedido" id="pedido" aria-labelledby="pedido-title">
+  <button type="button" class="pedido-close" aria-label="Cerrar">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <form class="pedido-form" id="pedido-form" name="pedido" method="POST" data-netlify="true" netlify-honeypot="apodo">
+    <input type="hidden" name="form-name" value="pedido">
+    <input type="hidden" name="conversacion" value="">
+    <p class="sr-only"><label>No rellenes esto <input name="apodo" tabindex="-1" autocomplete="off"></label></p>
+    <h2 id="pedido-title">Cuéntame tu proyecto</h2>
+    <p class="muted">Dos minutos. Te mando la propuesta con precio cerrado y el enlace para reservar.</p>
+    <label class="field">
+      <span>Qué quieres</span>
+      <select name="paquete" required>
+        <option value="web">Web que vende · desde 900 €</option>
+        <option value="tienda">Tienda online · desde 2.500 €</option>
+        <option value="mensual">Plan mensual · desde 450 €/mes</option>
+        <option value="auditoria">Auditoría exprés · 150 €</option>
+        <option value="auto">Automatización a medida · desde 300 €</option>
+        <option value="nose">Aún no lo sé, aconséjame</option>
+      </select>
+    </label>
+    <div class="field-row">
+      <label class="field"><span>Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+      <label class="field"><span>Tu correo</span><input type="email" name="email" autocomplete="email" required></label>
+    </div>
+    <label class="field"><span>A qué se dedica tu negocio</span><input name="negocio" placeholder="Una panadería en Vigo, una clínica dental…" required></label>
+    <label class="field"><span>Tu web actual, si tienes</span><input type="url" name="web" placeholder="https://"></label>
+    <label class="field"><span>Qué necesitas</span><textarea name="detalles" rows="3" placeholder="Lo que quieres conseguir, lo que no te gusta de lo que tienes…"></textarea></label>
+    <label class="field">
+      <span>Para cuándo</span>
+      <select name="plazo">
+        <option>Cuanto antes</option>
+        <option>Este mes</option>
+        <option>Sin prisa</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="privacidad" required> <span>Acepto la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+    <p class="pedido-error" role="alert" hidden>No se ha podido enviar. Vuelve a intentarlo en un momento.</p>
+    <button type="submit" class="btn btn-accent btn-lg">Enviar pedido</button>
+  </form>
+  <div class="pedido-done" id="pedido-done" hidden>
+    <h2>Pedido recibido</h2>
+    <p class="muted">En menos de 24 horas laborables tienes en tu correo la propuesta con precio cerrado y el enlace para reservar.</p>
+    <button type="button" class="btn btn-light pedido-back">Volver a la web</button>
+  </div>
+</dialog>
+
+<!-- Formulario que Netlify detecta al publicar. El chat envía aquí el correo y la conversación. -->
+<form name="resumen" method="POST" data-netlify="true" netlify-honeypot="apodo" hidden>
+  <input type="email" name="email">
+  <input type="text" name="apodo">
+  <textarea name="conversacion"></textarea>
+</form>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
