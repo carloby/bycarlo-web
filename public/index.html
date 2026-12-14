@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>bycarlo · Diseño y desarrollo web, contenidos y automatización</title>
 <meta name="description" content="Soy Carlo. Hago webs que trabajan para el negocio: empiezo por el contenido, sigo con el diseño y el desarrollo, y automatizo lo que se repite.">
 <!-- QUITAR esta línea el día del lanzamiento: mientras esté, Google no indexa la web. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#FFFFFF">
 <meta property="og:title" content="bycarlo · Webs que trabajan para tu negocio">
 <meta property="og:description" content="Diseño, desarrollo web, estrategia de contenidos y automatización.">
 <meta property="og:type" content="website">
@@ -35,7 +36,6 @@
   <!-- 1. INICIO: ella en el centro y los servicios conectados -->
   <section class="h-hero wrap">
     <div class="h-hero-text">
-      <p class="eyebrow">Diseño · Desarrollo web · Contenidos · Automatización</p>
       <h1>Hago webs que trabajan para tu negocio.</h1>
       <p class="lead">Soy Carlo. Primero entiendo qué vendes y a quién, después escribo, diseño y construyo. Y si algo se repite, lo automatizo.</p>
       <div class="h-doors">
@@ -68,28 +68,27 @@
       <p class="muted">Una web con «servicios, sobre mí y contacto» no le sirve a nadie. Tiene que vender, responder y ahorrar tiempo.</p>
     </div>
     <ol class="h-steps">
-      <li><span class="h-step-n">01</span><h3>Entiendo el negocio</h3><p>Qué vendes, a quién y qué le frena a comprarte.</p></li>
-      <li><span class="h-step-n">02</span><h3>Escribo la estrategia</h3><p>Qué cuenta la web, en qué orden y qué tiene que hacer quien la visita.</p></li>
-      <li><span class="h-step-n">03</span><h3>Diseño y desarrollo</h3><p>En WordPress, WooCommerce o Framer, según lo que pida el proyecto.</p></li>
-      <li><span class="h-step-n">04</span><h3>Automatizo lo que se repite</h3><p>Respuestas, avisos y seguimientos que hoy haces a mano.</p></li>
+      <li><span class="h-step-n" aria-hidden="true">01</span><h3>Entiendo el negocio</h3><p>Qué vendes, a quién y qué le frena a comprarte.</p></li>
+      <li><span class="h-step-n" aria-hidden="true">02</span><h3>Escribo la estrategia</h3><p>Qué cuenta la web, en qué orden y qué tiene que hacer quien la visita.</p></li>
+      <li><span class="h-step-n" aria-hidden="true">03</span><h3>Diseño y desarrollo</h3><p>En WordPress, WooCommerce o Framer, según lo que pida el proyecto.</p></li>
+      <li><span class="h-step-n" aria-hidden="true">04</span><h3>Automatizo lo que se repite</h3><p>Respuestas, avisos y seguimientos que hoy haces a mano.</p></li>
     </ol>
   </section>
 
   <!-- 3. UNA HISTORIA -->
   <section class="section wrap">
     <div class="h-story">
-      <p class="eyebrow">Una historia</p>
       <h2>Un estudio de pilates vendía sus clases de prueba en papel y por WhatsApp.</h2>
-      <div class="h-story-cols">
+      <dl class="h-story-cols">
         <div>
-          <h3>Antes</h3>
-          <p>No se podían comprar online. La gente reservaba, no venía y no pagaba. El equipo contestaba lo mismo una y otra vez.</p>
+          <dt>Antes</dt>
+          <dd>No se podían comprar online. La gente reservaba, no venía y no pagaba. El equipo contestaba lo mismo una y otra vez.</dd>
         </div>
         <div>
-          <h3>Después</h3>
-          <p>Digitalicé la venta: la clase se compra en la web. Y automaticé las respuestas al equipo y a los clientes.</p>
+          <dt>Después</dt>
+          <dd>Digitalicé la venta: la clase se compra en la web. Y automaticé las respuestas al equipo y a los clientes.</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -113,7 +112,6 @@
   <section class="section wrap" id="equipo">
     <div class="h-team">
       <div class="h-team-text">
-        <p class="eyebrow">Para agencias y equipos</p>
         <h2>Trabajo en remoto, en plantilla o como externa.</h2>
         <p class="muted">Llego con la estrategia, el diseño y el desarrollo resueltos, y me entiendo igual con quien diseña que con quien programa.</p>
         <div class="h-doors">
@@ -123,11 +121,12 @@
           <!-- PENDIENTE: CV en PDF -->
         </div>
       </div>
-      <ul class="h-tools" aria-label="Herramientas">
-        <li>WordPress</li><li>WooCommerce</li><li>Framer</li><li>Figma</li>
-        <li>HTML y CSS</li><li>JavaScript</li><li>Make</li><li>Netlify</li>
-        <li>GitHub</li><li>Adobe</li><li>IA generativa</li>
-      </ul>
+      <dl class="h-tools">
+        <div><dt>Web</dt><dd>WordPress, WooCommerce, Framer, HTML y CSS, JavaScript</dd></div>
+        <div><dt>Diseño</dt><dd>Figma, Adobe, IA generativa</dd></div>
+        <div><dt>Automatización</dt><dd>Make</dd></div>
+        <div><dt>Publicación</dt><dd>Netlify, GitHub</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -158,7 +157,7 @@
 
 <!-- AiCarlo: barra flotante. Usa el mismo chat de app.js. -->
 <aside class="aicarlo" id="chat" aria-label="Chat con AiCarlo">
-  <div class="aicarlo-panel" id="aicarlo-panel" hidden>
+  <div class="aicarlo-panel" id="aicarlo-panel">
     <div class="aicarlo-head">
       <p><strong>AiCarlo</strong> <span class="muted">· la versión IA de Carlo</span></p>
       <button type="button" class="aicarlo-close" aria-label="Cerrar el chat">
