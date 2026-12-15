@@ -1,0 +1,241 @@
+/* bycarlo.es — home
+   Editorial y cálida: fondo hueso, tinta casi negra, Funnel Display grande y una sola nota de color
+   (la foto roja). El verde neón queda para la acción principal y el naranja para el hover de títulos.
+   Movimiento con los criterios de Emil Kowalski: curvas propias, interfaz por debajo de 300 ms,
+   hover solo con ratón, una sola entrada en el inicio y nada que se repita sin motivo. */
+
+/* ===== 1. Tipografía ===== */
+@font-face {
+  font-family: "Funnel Display";
+  src: url("/fonts/funnel-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== 2. Colores, curvas y base ===== */
+.home {
+  --paper: #EFEEEB;
+  --paper-2: #E6E5E1;
+  --ink: #0A0A0A;
+  --ink-2: #2B2B2A;
+  --mute: #9A9893;
+  --rule: #CFCDC8;
+  --lime: #B8FF2C;
+  --orange: #FF5A2C;
+
+  /* Variables del chat (styles.css) adaptadas a la versión clara */
+  --accent: var(--lime);
+  --on-accent: var(--ink);
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --surface-2: #DEDCD7;
+  --surface-3: #D3D1CC;
+  --field: #F7F6F3;
+  --line: var(--rule);
+  --line-strong: #BDBBB5;
+  --text: var(--ink);
+  --text-2: var(--ink-2);
+  --text-3: #6F6D69;
+  --text-4: var(--mute);
+
+  --font: "Funnel Display", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(20px, 3.4vw, 48px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+.home a { color: inherit; }
+.home a:hover { color: inherit; }
+.home :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.home h1, .home h2, .home h3 { font-weight: 500; }
+.home button, .home a, .home [role="button"] { touch-action: manipulation; }
+.home button { -webkit-user-select: none; user-select: none; }
+
+/* Etiqueta pequeña de sección, entre paréntesis */
+.h-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.h-label::before { content: "("; }
+.h-label::after { content: ")"; }
+
+/* ===== 3. Botones: los de la propuesta de Tamboura (neón con relieve y fantasma) ===== */
+.h-btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid transparent; border-radius: 999px; font: 500 15px/1 var(--font); text-decoration: none; cursor: pointer; transition: transform 120ms var(--ease-out), box-shadow 200ms ease, background-color 200ms ease, color 150ms ease; }
+.h-btn:active { transform: translateY(1px) scale(0.98); }
+
+/* Neón (acción principal) */
+.home .h-btn-lime { background: linear-gradient(180deg, #F4FFD2 0%, #DDFF7A 38%, #C8FF2E 62%, #A8E80F 100%); color: var(--ink); border-color: #7FB000; box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25); }
+.home .h-btn-lime::before { content: ""; position: absolute; left: 7%; right: 7%; top: 1px; height: 50%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.08)); z-index: -1; pointer-events: none; }
+
+/* Fantasma (acción secundaria): sobre claro con tinta, sobre oscuro con papel */
+.home .h-btn-line, .home .h-btn-ink { background: none; color: var(--ink); border-color: var(--line-strong); }
+.home .h-btn-paper { background: none; color: var(--paper); border-color: #3A3A38; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home .h-btn-lime:hover { box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25), 0 0 0 4px rgba(200,255,46,.25); }
+  .home .h-btn-line:hover, .home .h-btn-ink:hover { background: var(--paper-2); color: var(--ink); }
+  .home .h-btn-paper:hover { background: #1C1C1B; color: var(--paper); }
+}
+
+/* ===== 4. Cabecera ===== */
+.h-header { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: max(18px, env(safe-area-inset-top)) var(--pad) 18px; transition: background-color 200ms ease; }
+/* Al bajar, la cabecera toma el fondo para no pisar los títulos */
+.h-header.is-scrolled { background: rgba(239,238,235,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+.h-mark { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
+.h-nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.h-nav a:not(.h-btn) { text-decoration: none; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .h-nav a:not(.h-btn):hover { background-size: 100% 1px; }
+}
+
+/* ===== 5. Inicio ===== */
+.h-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); min-height: 100svh; }
+.h-hero-text { display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; padding: 120px var(--pad) clamp(40px, 6vw, 80px); }
+.home h1 { font-size: clamp(64px, 10.4vw, 168px); line-height: 0.86; letter-spacing: -0.045em; }
+.h-tagline { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; letter-spacing: -0.015em; }
+.h-tags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; margin: 0; padding: 0; list-style: none; }
+.h-tags li { padding: 7px 10px; border: 1px solid var(--rule); border-radius: 2px; font-size: 13px; color: var(--ink-2); }
+.h-hero-photo { margin: 0; position: relative; overflow: hidden; background: #B3120F; }
+.h-hero-photo picture, .h-hero-photo img { display: block; width: 100%; height: 100%; }
+.h-hero-photo img { object-fit: cover; object-position: 42% 45%; }
+
+/* Entrada del inicio (una vez por visita): el nombre sube primero, la frase y las etiquetas le siguen.
+   La foto solo aparece; no compite con el nombre. */
+@keyframes h-rise { from { opacity: 0; transform: translateY(var(--rise, 16px)); } }
+@keyframes h-fade { from { opacity: 0; } }
+.home h1 { animation: h-rise 700ms var(--ease-out) backwards; --rise: 24px; }
+.h-tagline { animation: h-rise 600ms var(--ease-out) 110ms backwards; --rise: 10px; }
+.h-tags { animation: h-fade 500ms ease 200ms backwards; }
+.h-hero-photo img { animation: h-fade 900ms ease backwards; }
+
+/* ===== 6. Presentación: el texto se enciende con el scroll ===== */
+.h-intro { padding: clamp(96px, 14vw, 200px) var(--pad); }
+.h-reveal { max-width: 22em; font-size: clamp(28px, 3.6vw, 54px); line-height: 1.08; letter-spacing: -0.035em; }
+.h-reveal .w { color: var(--rule); transition: color 300ms ease; }
+.h-reveal .w.on { color: var(--ink); }
+
+/* ===== 7. Secciones ===== */
+.h-section { padding: clamp(64px, 9vw, 128px) var(--pad); }
+.h-title { font-size: clamp(56px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.05em; padding-bottom: clamp(20px, 3vw, 40px); border-bottom: 1px solid var(--rule); }
+.h-big { max-width: 24em; margin-top: 20px; font-size: clamp(26px, 3vw, 44px); line-height: 1.1; letter-spacing: -0.03em; color: var(--mute); }
+.h-ink { color: var(--ink); }
+.h-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+
+/* ===== 8. Webs ===== */
+.h-works { margin: 0; padding: 0; list-style: none; }
+.h-work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr); gap: clamp(24px, 4vw, 64px); align-items: start; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+.h-work h3 { font-size: clamp(40px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.045em; transition: color 150ms ease; }
+.h-meta { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 3vw, 48px); margin: 22px 0 0; }
+.h-meta dt { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.h-meta dd { margin: 4px 0 0; font-size: 14px; }
+.h-work-desc { max-width: 40em; margin: 18px 0 22px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.h-work-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); }
+.h-work-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.h-more { padding-top: 28px; font-size: 15px; }
+.h-more a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .h-work:hover h3 { color: var(--orange); }
+  .h-work:hover .h-work-img img { transform: scale(1.03); }
+}
+
+/* ===== 9. Una historia ===== */
+.h-story { border-bottom: 0; }
+
+/* ===== 10. Cómo trabajo (bloque oscuro) ===== */
+.h-dark { padding: clamp(72px, 10vw, 144px) var(--pad); background: var(--ink); color: var(--paper); }
+.h-dark .h-label { color: #7A7974; }
+.h-steps { margin: 28px 0 0; padding: 0; list-style: none; }
+.h-steps li { display: grid; grid-template-columns: 4rem minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; gap: 24px; padding: clamp(18px, 2.4vw, 30px) 0; border-top: 1px solid #2A2A29; }
+.h-steps li:last-child { border-bottom: 1px solid #2A2A29; }
+.h-step-n { font-size: 13px; color: #7A7974; font-variant-numeric: tabular-nums; }
+.h-steps h3 { font-size: clamp(30px, 4vw, 60px); line-height: 1; letter-spacing: -0.04em; }
+.h-steps p { font-size: 16px; color: #A8A6A0; }
+
+/* ===== 11. Agencias y equipos ===== */
+.h-team { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.h-tools { margin: 0; }
+.h-tools div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.h-tools div:last-child { border-bottom: 1px solid var(--rule); }
+.h-tools dt { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
+.h-tools dd { margin: 0; font-size: 15px; }
+
+/* ===== 12. Contacto: tarjeta oscura sobre la foto ===== */
+.h-contact { position: relative; padding: clamp(80px, 12vw, 180px) var(--pad); background: #B3120F url("/img/carlo.jpg") center 70% / cover no-repeat; }
+.h-contact-card { max-width: 640px; margin: 0 auto; padding: clamp(28px, 4vw, 48px); background: var(--ink); color: var(--paper); }
+.h-contact-card .h-label { color: #7A7974; }
+.h-contact h2 { margin-top: 10px; font-size: clamp(48px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; }
+.h-contact-card > p:not(.h-label) { max-width: 30em; margin-top: 18px; color: #A8A6A0; }
+
+/* ===== 13. Pie con la marca a todo el ancho ===== */
+.h-footer { padding: 0 var(--pad) calc(96px + env(safe-area-inset-bottom)); background: var(--paper); }
+.h-footer-mark { margin: 0; padding-top: clamp(32px, 5vw, 64px); font-size: min(calc((100vw - 2 * var(--pad)) / 5.6), 300px); font-weight: 600; line-height: 0.85; letter-spacing: -0.06em; text-transform: uppercase; white-space: nowrap; }
+.h-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; margin-top: 20px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--mute); }
+.h-footer-row nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.h-footer-row a { text-decoration: none; color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .h-footer-row a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ===== 14. AiCarlo: barra flotante ===== */
+.aicarlo { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; }
+.aicarlo .composer { padding: 4px 4px 4px 16px; border-radius: 999px; background: rgba(10,10,10,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.08); color: var(--paper); }
+.aicarlo .composer:focus-within { border-color: rgba(184,255,44,.5); }
+.aicarlo .composer input { height: 44px; font-size: 16px; color: var(--paper); }
+.aicarlo .composer input::placeholder { color: #8E8C87; }
+.aicarlo .send { flex-basis: 40px; width: 40px; height: 40px; border-radius: 999px; background: linear-gradient(180deg, #F4FFD2 0%, #DDFF7A 38%, #C8FF2E 62%, #A8E80F 100%); border: 1px solid #7FB000; box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25); color: var(--ink); transition: transform 160ms var(--ease-out); }
+.aicarlo .send:active { transform: scale(0.94); }
+.aicarlo-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+
+/* El panel crece desde la barra: abre en 240 ms, cierra en 160 ms y se puede interrumpir. */
+.aicarlo-panel { display: flex; flex-direction: column; max-height: min(62dvh, 560px); border-radius: 4px; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(10,10,10,.45); overflow: hidden; transform-origin: 50% 100%; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms; }
+.aicarlo-panel:not(.is-open) { opacity: 0; transform: translateY(8px) scale(0.97); visibility: hidden; pointer-events: none; }
+.aicarlo-panel.is-open { transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s; }
+.aicarlo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.aicarlo-head strong { font-weight: 600; }
+.aicarlo-close { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 2px; background: var(--paper-2); color: var(--ink); cursor: pointer; transition: transform 160ms var(--ease-out); }
+.aicarlo-close:active { transform: scale(0.94); }
+.aicarlo-body { display: flex; flex-direction: column; gap: 12px; padding: 14px; overflow-y: auto; overscroll-behavior: contain; }
+.home .bubble { border-radius: 4px; font-size: 16px; }
+.home .bubble-bot { background: var(--paper-2); }
+.home .bubble-user { font-weight: 500; }
+.home .chips { justify-content: flex-start; gap: 6px; }
+.home .chip { min-height: 38px; border-radius: 2px; border-color: var(--rule); background: transparent; font-size: 14px; font-weight: 400; transition: background-color 150ms ease, transform 160ms var(--ease-out); }
+.home .chip:active:not(:disabled) { transform: scale(0.97); }
+.home .chip:hover:not(:disabled) { background: transparent; border-color: var(--rule); }
+@media (hover: hover) and (pointer: fine) {
+  .home .chip:hover:not(:disabled) { background: var(--paper-2); }
+}
+.home .disclaimer { text-align: left; padding: 0; font-size: 12px; }
+.home .card, .home .mini { border-radius: 4px; background: var(--paper-2); border-color: var(--rule); }
+.home .card-name, .home .mini-name, .home .card-price { font-weight: 500; }
+.home .btn { font-weight: 500; transition: transform 160ms var(--ease-out); }
+.home .btn:active { transform: scale(0.97); }
+.home .btn-light, .home .btn-light:hover, .home .btn-accent, .home .btn-accent:hover { border-radius: 999px; background: linear-gradient(180deg, #F4FFD2 0%, #DDFF7A 38%, #C8FF2E 62%, #A8E80F 100%); color: var(--ink); border: 1px solid #7FB000; box-shadow: inset 0 -3px 6px rgba(255,255,255,.45), 0 2px 3px rgba(60,90,0,.25); }
+.home .pedido { border-radius: 4px; background: var(--paper); }
+.home .pedido::backdrop { background: rgba(10,10,10,.4); }
+
+/* ===== 15. Pantallas estrechas ===== */
+@media (max-width: 900px) {
+  .h-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .h-hero-text { order: 2; padding-top: 28px; }
+  .h-hero-photo { order: 1; height: 72svh; }
+  .h-work { grid-template-columns: minmax(0, 1fr); }
+  .h-work-img { order: -1; }
+  .h-steps li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .h-steps p { grid-column: 2; }
+  .h-team { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .h-nav a:not(.h-btn) { display: none; }
+  .h-tools div { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+
+/* ===== 16. Movimiento reducido: sin desplazamientos, solo opacidad ===== */
+@media (prefers-reduced-motion: reduce) {
+  .home h1, .h-tagline, .h-tags, .h-hero-photo img { animation: h-fade 200ms ease both !important; }
+  .h-reveal .w { color: var(--ink); transition: none !important; }
+  .aicarlo-panel, .aicarlo-panel.is-open { transition: opacity 150ms ease !important; transform: none !important; }
+}
