@@ -9,6 +9,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Funnel Display";
+  src: url("/fonts/funnel-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --accent: #FF6A3D;
   --on-accent: #1D1D1F;
@@ -30,6 +38,8 @@
   /* En Apple se usa la tipografía del sistema (San Francisco); en el resto, Geist.
      La clase "apple" la pone un script mínimo al principio de cada página. */
   --font: "Geist", "Helvetica Neue", "Segoe UI", sans-serif;
+  /* Titulares en Funnel Display (en todos los dispositivos, también en Apple). */
+  --font-display: "Funnel Display", "Helvetica Neue", sans-serif;
   --radius: 28px;
   --gutter: 32px;
 }
@@ -53,6 +63,7 @@ body {
 }
 
 h1, h2, h3, p, ol, ul { margin: 0; }
+h1, h2, h3, .price { font-family: var(--font-display); }
 a { color: var(--text); }
 a:hover { color: #FFFFFF; }
 button, input { font: inherit; letter-spacing: inherit; color: inherit; }
