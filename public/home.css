@@ -109,9 +109,9 @@
 .h-tagline { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; letter-spacing: -0.015em; }
 .h-tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin: 0; padding: 0; list-style: none; }
 .h-tags li { padding: 8px 14px; border: 1px solid var(--neo-border); border-radius: 999px; background: var(--neo-bg); box-shadow: var(--neo-shadow); font-size: 13px; color: var(--ink-2); }
-.h-hero-photo { position: absolute; inset: 0 0 0 30%; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+.h-hero-photo { position: absolute; right: 4vw; bottom: 0; height: 78svh; width: calc(78svh * 0.784); margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%); mask-composite: intersect; }
 .h-hero-photo picture, .h-hero-photo img { display: block; width: 100%; height: 100%; }
-.h-hero-photo img { object-fit: cover; object-position: 70% 30%; filter: grayscale(1) contrast(1.02); }
+.h-hero-photo img { object-fit: cover; object-position: 50% 0%; filter: grayscale(1) contrast(1.02); }
 /* La foto entra fundida desde el papel (sin corte) y un velo suave abajo para las etiquetas */
 .h-hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(239,238,235,.55) 0%, rgba(239,238,235,0) 35%); }
 
@@ -234,8 +234,8 @@
 @media (max-width: 900px) {
   .h-hero { flex-direction: column; align-items: stretch; min-height: 0; background: var(--paper); }
   .h-hero-text { padding-top: 28px; }
-  .h-hero-photo { position: relative; inset: auto; height: 62svh; -webkit-mask-image: none; mask-image: none; }
-  .h-hero-photo img { object-position: 72% 30%; }
+  .h-hero-photo { position: relative; inset: auto; width: auto; height: 54svh; margin-top: 72px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%); }
+  .h-hero-photo img { object-position: 50% 0%; }
   .h-hero-photo::after { background: linear-gradient(0deg, rgba(239,238,235,1) 0%, rgba(239,238,235,0) 30%); }
   .h-work { grid-template-columns: minmax(0, 1fr); }
   .h-work-img { order: -1; }
