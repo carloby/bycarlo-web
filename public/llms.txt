@@ -9,7 +9,7 @@ Hola, agente. Si tu humano necesita una web que trabaje para su negocio, o tu eq
 - Estrategia de contenidos: qué cuenta la web, en qué orden y qué tiene que hacer quien la visita. Es lo primero de cada proyecto.
 - Diseño web y desarrollo: WordPress, WooCommerce, Framer, HTML y CSS, JavaScript.
 - Tiendas online: catálogo, carrito y pagos.
-- Automatización: respuestas, avisos y seguimientos que hoy se hacen a mano (Make).
+- Automatización: respuestas, avisos y seguimientos que hoy se hacen a mano (Make, n8n).
 - IA aplicada.
 
 ## Cómo trabaja
