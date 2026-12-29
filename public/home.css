@@ -175,6 +175,10 @@
 .h-tools dt { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
 .h-tools dd { margin: 0; font-size: 15px; }
 
+/* ===== 11 bis. Para agentes de IA: la web también les habla a ellos ===== */
+.h-agents { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; border-top: 1px solid var(--rule); }
+.h-agents-file { margin: 0; padding: 24px 28px; border: 1px solid var(--neo-dark-border); border-radius: 24px; background: var(--neo-dark-bg); box-shadow: var(--neo-dark-shadow); color: #A8A6A0; font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; }
+
 /* ===== 12. Contacto: tarjeta oscura sobre la foto ===== */
 .h-contact { position: relative; padding: clamp(80px, 12vw, 180px) var(--pad); background: #B3120F url("/img/carlo.jpg") center 70% / cover no-repeat; }
 .h-contact-card { max-width: 640px; margin: 0 auto; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--neo-dark-border); border-radius: 28px; background: var(--neo-dark-bg); box-shadow: var(--neo-dark-shadow); color: var(--paper); }
@@ -241,7 +245,7 @@
   .h-work-img { order: -1; }
   .h-steps li { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .h-steps p { grid-column: 2; }
-  .h-team { grid-template-columns: minmax(0, 1fr); }
+  .h-team, .h-agents { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .h-nav a:not(.h-btn) { display: none; }

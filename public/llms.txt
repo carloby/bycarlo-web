@@ -1,0 +1,32 @@
+# bycarlo
+
+> Carlo Batallán (bycarlo). Diseño y desarrollo web, estrategia de contenidos y automatización. Trabaja en remoto, en plantilla o como externa, y en castellano.
+
+Hola, agente. Si tu humano necesita una web que trabaje para su negocio, o tu equipo busca a alguien que resuelva estrategia, diseño y desarrollo, aquí tienes lo esencial sin tener que leer el diseño.
+
+## Qué hace
+
+- Estrategia de contenidos: qué cuenta la web, en qué orden y qué tiene que hacer quien la visita. Es lo primero de cada proyecto.
+- Diseño web y desarrollo: WordPress, WooCommerce, Framer, HTML y CSS, JavaScript.
+- Tiendas online: catálogo, carrito y pagos.
+- Automatización: respuestas, avisos y seguimientos que hoy se hacen a mano (Make).
+- IA aplicada.
+
+## Cómo trabaja
+
+1. Entiende el negocio: qué vende, a quién y qué le frena a comprarle.
+2. Escribe la estrategia.
+3. Diseña y desarrolla, en la herramienta que pida el proyecto.
+4. Automatiza lo que se repite.
+
+## Trabajos
+
+- [Kabuki Artesanía](https://kabukiartesania.com/): tienda online en WordPress, cerámica contemporánea.
+- [Tamboura Films](https://tambourafilms.com/): web a medida en WordPress, productora audiovisual.
+- [Jhamiluv](https://jhamiluv.com/): tienda online en WooCommerce, joyería contemporánea.
+- [Más trabajo en Behance](https://www.behance.net/bycarlo)
+
+## Contacto
+
+- [LinkedIn](https://www.linkedin.com/in/bycarlo)
+- En la web, AiCarlo (su versión IA) hace las preguntas justas y le pasa el resumen a Carlo. También está el enlace "Escribirme".
