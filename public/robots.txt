@@ -1,0 +1,3 @@
+# Bienvenidos, humanos y agentes. Lo esencial está en /llms.txt
+User-agent: *
+Allow: /
